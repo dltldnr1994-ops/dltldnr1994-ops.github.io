@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dltldnr1994-ops.github.io/sitemap.xml
