@@ -322,7 +322,8 @@ function renderChanges({ r }) {
 
   $('changeList').innerHTML = items
     .map((it) => {
-      const amt = it.amt
+      const hasAmt = it.amt && (Math.round(it.amt[0]) !== 0 || Math.round(it.amt[1]) !== 0);
+      const amt = hasAmt
         ? `<div class="chgNums"><s>${won(it.amt[0])}원</s><span>→</span><em>${won(it.amt[1])}원</em><span class="${cls(it.amt[1] - it.amt[0])}">(${signed(it.amt[1] - it.amt[0])}${absFmt(it.amt[1] - it.amt[0])}원/월)</span></div>`
         : '';
       return `<div class="chg"><div class="chgHead"><b>${it.t}</b><span class="b b-${it.g}" title="확정도 등급 안내">${it.gl}</span></div>
