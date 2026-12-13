@@ -31,6 +31,7 @@ body{
   font:16px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
   -webkit-text-size-adjust:100%;overflow-x:clip;
   font-feature-settings:"tnum" 1;
+  word-break:keep-all;overflow-wrap:break-word;
 }
 a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -119,6 +120,8 @@ input[type=number]:focus-visible,button:focus-visible,a:focus-visible,summary:fo
 .heroNum span{font-size:18px;color:var(--soft);font-weight:600}
 .heroDiff{margin:4px 0 14px;font-size:15px;color:var(--soft)}
 .heroDiff b{font-weight:700}
+.heroDiff span{white-space:nowrap}
+.heroDiff .tail{display:inline}
 .heroDiff .down{color:var(--down)}
 .heroDiff .up{color:var(--up)}
 .heroGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--line);padding-top:12px}
