@@ -12,6 +12,7 @@ const DEFAULT = {
   child: 0,              // 자녀 수(세액공제 대상)
   rentYear: 0,           // 월세 연간 지출(원)
   pen: 0,                // 연금저축·IRP 연간 납입(원)
+  irp: null,             // IRP 몫(원). null이면 연금저축 600만 우선 자동 배분
   youth: false,          // 청년 여부
   empOn: true,           // 2027 고용보험 1.0% 반영(D등급)
 };
@@ -49,6 +50,7 @@ function calc() {
     children: S.child,
     monthlyRent: S.rentYear / 12,
     pensionTotal: Math.min(S.pen, 18_000_000),
+    irpPart: S.irp,
     youth: S.youth,
     homeless: true,
   };
@@ -227,7 +229,7 @@ function renderSavings({ input, r, save }) {
 
   if (S.youth && b.gross > 55_000_000) {
     const totalP = Math.min(S.pen, PENSION_CAP);
-    const irp = Math.max(0, totalP - 6_000_000);
+    const irp = S.irp !== null ? Math.min(S.irp, totalP) : Math.max(0, totalP - 6_000_000);
     cards.push(`<div class="saveCard">
       <h4>청년이면 IRP 납입분 15%</h4>
       <p>총급여 5,500만원을 넘어도 IRP에 넣은 돈은 15%가 공제돼요. 연 900만원을 IRP로 넣으면 2026년보다 <b>29만 7,000원</b>을 더 돌려받아요(지방세 포함).
@@ -364,6 +366,10 @@ function syncInputs({ input }) {
     S.rentYear > 0 && gross > 80_000_000
       ? '총급여 8,000만원 초과라 월세 세액공제 대상이 아니에요.'
       : `연 ${man(S.rentYear)}만원(월 ${man(S.rentYear / 12)}만원) · 무주택 세대주·총급여 8,000만원 이하일 때 공제돼요.`;
+  const irpSet = S.irp !== null;
+  $('irpHint').textContent = irpSet
+    ? `IRP ${man(S.irp)}만원 · 연금저축 ${man(Math.max(0, S.pen - S.irp))}만원으로 나눠 계산해요.`
+    : '비우면 연금저축 600만원을 먼저 채우고 넘는 금액을 IRP로 넣는 것으로 계산해요. 청년 우대(15%)는 IRP 몫에만 적용돼요.';
   $('penHint').textContent =
     S.pen > PENSION_CAP
       ? `900만원 초과분 ${man(S.pen - PENSION_CAP)}만원은 공제되지 않아요.`
@@ -449,6 +455,7 @@ function bind() {
   pen.addEventListener('input', () => {
     S.pen = clampNum(pen.value, 0, 1800) * 10_000;
     markChips('pen', S.pen / 10_000);
+  markChips('irp', S.irp === null ? 'auto' : S.irp / 10_000);
     render();
   });
   document.querySelectorAll('[data-pen]').forEach((b) =>
@@ -456,6 +463,26 @@ function bind() {
       S.pen = Number(b.dataset.pen) * 10_000;
       pen.value = b.dataset.pen;
       markChips('pen', Number(b.dataset.pen));
+      render();
+    })
+  );
+
+  const irp = $('inpIrp');
+  irp.addEventListener('input', () => {
+    S.irp = irp.value === '' ? null : clampNum(irp.value, 0, 900) * 10_000;
+    markChips('irp', S.irp === null ? 'auto' : S.irp / 10_000);
+    render();
+  });
+  document.querySelectorAll('[data-irp]').forEach((b) =>
+    b.addEventListener('click', () => {
+      if (b.dataset.irp === 'auto') {
+        S.irp = null;
+        irp.value = '';
+      } else {
+        S.irp = Number(b.dataset.irp) * 10_000;
+        irp.value = b.dataset.irp;
+      }
+      markChips('irp', S.irp === null ? 'auto' : S.irp / 10_000);
       render();
     })
   );
@@ -518,9 +545,11 @@ function bind() {
 }
 
 function markChips(kind, val) {
-  document.querySelectorAll(`[data-${kind}]`).forEach((b) =>
-    b.setAttribute('aria-pressed', String(Number(b.dataset[kind]) === Number(val)))
-  );
+  document.querySelectorAll(`[data-${kind}]`).forEach((b) => {
+    const raw = b.dataset[kind];
+    const on = raw === 'auto' || val === 'auto' ? raw === val : Number(raw) === Number(val);
+    b.setAttribute('aria-pressed', String(on));
+  });
 }
 
 function toast(msg) {
@@ -557,6 +586,7 @@ function syncURL() {
   p.set('child', String(S.child));
   p.set('rent', String(S.rentYear));
   p.set('pen', String(S.pen));
+  if (S.irp !== null) p.set('irp', String(S.irp));
   p.set('youth', S.youth ? '1' : '0');
   p.set('emp', S.empOn ? '1' : '0');
   history.replaceState(null, '', `${location.pathname}?${p.toString()}`);
@@ -575,9 +605,10 @@ function loadURL() {
   S.child = num('child', 0, 5, DEFAULT.child);
   S.rentYear = num('rent', 0, 24_000_000, DEFAULT.rentYear);
   S.pen = num('pen', 0, 18_000_000, DEFAULT.pen);
+  S.irp = p.has('irp') ? num('irp', 0, 9_000_000, 0) : null;
   S.youth = p.get('youth') === '1';
   S.empOn = p.get('emp') !== '0';
-  if (S.rentYear > 0 || S.pen > 0 || S.youth) $('adv').open = true;
+  if (S.rentYear > 0 || S.pen > 0 || S.youth || S.irp !== null) $('adv').open = true;
 }
 
 function applyStateToInputs() {
@@ -588,12 +619,14 @@ function applyStateToInputs() {
   $('childVal').textContent = S.child;
   $('inpRent').value = S.rentYear / 10_000;
   $('inpPen').value = S.pen / 10_000;
+  $('inpIrp').value = S.irp === null ? '' : Math.round(S.irp / 10_000);
   $('chkYouth').checked = S.youth;
   $('chkEmp').checked = S.empOn;
   markChips('sal', S.salaryWon / 10_000);
   markChips('meal', S.meal / 10_000);
   markChips('rent', S.rentYear / 10_000);
   markChips('pen', S.pen / 10_000);
+  markChips('irp', S.irp === null ? 'auto' : S.irp / 10_000);
 }
 
 /* ── 시작 ─────────────────────────────────────────── */

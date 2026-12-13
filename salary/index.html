@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6564938536137090" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -158,6 +158,18 @@
           <button type="button" class="chip" data-pen="0">없음</button>
         </div>
         <p class="hint" id="penHint">세액공제는 연 900만원까지(연금저축 600만 + IRP 합산)예요.</p>
+      </div>
+      <div class="field">
+        <div class="fieldhead"><label for="inpIrp">IRP 납입액 (연간)</label><span class="unit">만원</span></div>
+        <input id="inpIrp" type="number" inputmode="numeric" min="0" max="900" step="10" placeholder="자동">
+        <div class="chips" role="group" aria-label="IRP 납입액 빠른 선택">
+          <button type="button" class="chip" data-irp="0">IRP 없음</button>
+          <button type="button" class="chip" data-irp="300">300만</button>
+          <button type="button" class="chip" data-irp="600">600만</button>
+          <button type="button" class="chip" data-irp="900">900만</button>
+          <button type="button" class="chip" data-irp="auto">자동</button>
+        </div>
+        <p class="hint" id="irpHint">비우면 연금저축 600만원을 먼저 채우고 넘는 금액을 IRP로 넣는 것으로 계산해요. 청년 우대(15%)는 IRP 몫에만 적용돼요.</p>
       </div>
       <label class="check"><input type="checkbox" id="chkYouth"> <span>청년이에요 (만 15~34세, 군 복무 최대 6년 차감)</span></label>
     </details>
@@ -472,6 +484,6 @@
   </div>
 </footer>
 
-<script type="module" src="app.js?v=4"></script>
+<script type="module" src="app.js?v=5"></script>
 </body>
 </html>
