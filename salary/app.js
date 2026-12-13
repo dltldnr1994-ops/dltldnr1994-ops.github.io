@@ -193,7 +193,6 @@ function renderSavings({ input, r, save }) {
   const cards = [];
 
   const roomMan = Math.max(0, PENSION_CAP - Math.min(S.pen, PENSION_CAP));
-  const rate = b.gross <= 55_000_000 ? '15%' : '12%';
   const realRate = b.gross <= 55_000_000 ? '16.5%' : '13.2%';
 
   if (b.determined <= 0) {
@@ -201,7 +200,7 @@ function renderSavings({ input, r, save }) {
   } else {
     cards.push(`<div class="saveCard">
       <h4>연금계좌 ${man(PENSION_CAP)}만원까지 세액공제</h4>
-      <p>총급여 5,500만원 이하면 ${rate}, 넘으면 12%를 공제하고 지방소득세 10%가 함께 줄어 실제 환급 효과는 <b>${realRate}</b>예요.
+      <p>총급여 5,500만원 이하면 15%, 넘으면 12%를 공제하고 지방소득세 10%가 함께 줄어 실제 환급 효과는 <b>${realRate}</b>예요.
       ${roomMan > 0 ? `지금 <b>${man(roomMan)}만원</b> 더 넣으면 약 <b class="amount">${won(save.pension)}원</b>을 돌려받는 계산이에요.` : `한도를 이미 채웠어요.`}</p>
       <a class="cta" data-cta="pension" href="#checklist">연금계좌 점검 체크리스트 →</a>
     </div>`);
