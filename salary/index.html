@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 실수령액 계산기 | 월급 실수령·4대보험 인상 비교</title>
+<meta name="description" content="2027년 국민연금 5.0%·장기요양 인상으로 월급 실수령액이 얼마나 줄까요? 연봉·부양가족·월세·연금저축을 넣으면 2026년과 2027년 실수령액을 원 단위로 비교해 드려요. 고용보험 인상안은 공포 전 토글로 확인.">
+<link rel="canonical" href="https://dltldnr1994-ops.github.io/salary/">
+<meta name="theme-color" content="#2f6df6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2027 실수령액 계산기">
+<meta property="og:title" content="2027 실수령액 계산기 | 월급 실수령·4대보험 인상 비교">
+<meta property="og:description" content="2027년에 같은 연봉이라도 월 실수령액은 대체로 7,000원~2만원 줄어요. 원인은 세금이 아니라 4대보험료입니다. 연봉·부양가족·월세·연금저축을 넣고 2026년과 2027년을 원 단위로 비교해 보세요.">
+<meta property="og:url" content="https://dltldnr1994-ops.github.io/salary/">
+<meta property="og:image" content="https://dltldnr1994-ops.github.io/salary/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 실수령액 계산기 | 월급 실수령·4대보험 인상 비교">
+<meta name="twitter:description" content="2027년 국민연금 5.0%, 장기요양 인상으로 월 실수령액이 얼마나 줄어드는지 2026년과 원 단위로 비교해 보세요.">
+<meta name="twitter:image" content="https://dltldnr1994-ops.github.io/salary/og.png">
+<meta name="google-adsense-account" content="ca-pub-6564938536137090">
+<meta name="google-site-verification" content="4Aanf8-IbzeOnUHGmR8cJiPTzXdJ34Rc2ejhHV-bXdA">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6564938536137090" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2027 실수령액 계산기",
+      "url": "https://dltldnr1994-ops.github.io/salary/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "description": "연봉과 부양가족, 월세, 연금계좌 납입액을 입력하면 2026년과 2027년의 월 실수령액을 4대보험료와 소득세로 나누어 원 단위로 비교합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "지정수량 계산기", "url": "https://dltldnr1994-ops.github.io/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "월급이 그대로인데 2027년 실수령액이 왜 줄어드나요?", "acceptedAnswer": { "@type": "Answer", "text": "세금이 아니라 4대보험료가 오르기 때문입니다. 국민연금 본인 부담이 4.75%에서 5.0%로 0.25%포인트 오르고, 장기요양보험료율이 건강보험료 대비 13.14%에서 13.90%로, 고용보험이 0.9%에서 1.0%로(공포 전) 오릅니다. 연봉 4,000만원 기준으로 보험료가 월 11,820원 늘고, 보험료 소득공제 증가로 소득세가 월 1,950원 줄어 순액은 월 9,870원 감소합니다." } },
+        { "@type": "Question", "name": "국민연금 0.25%포인트면 월 얼마인가요?", "acceptedAnswer": { "@type": "Answer", "text": "월 보수월액(비과세 제외)에 0.25%를 곱한 금액입니다. 월 보수월액 300만원이면 7,500원, 400만원이면 10,000원 수준입니다. 다만 국민연금은 기준소득월액 상한(2026년 7월~2027년 6월 659만원)이 있어 월 보수월액이 659만원을 넘으면 인상폭이 월 16,480원에서 멈춥니다." } },
+        { "@type": "Question", "name": "건강보험료율은 동결이라는데 왜 보험료가 오르나요?", "acceptedAnswer": { "@type": "Answer", "text": "건강보험료 자체는 7.19%로 그대로입니다. 함께 고지되는 장기요양보험료율이 소득 대비 0.9448%에서 0.9994%로 오르기 때문입니다. 장기요양보험료는 건강보험료의 13.14%에서 13.90%로 계산됩니다." } },
+        { "@type": "Question", "name": "고용보험 1.0%는 확정인 건가요?", "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 13일 기준으로는 확정이 아닙니다. 고용노동부가 2026년 9월 22일 시행령 개정안을 입법예고했고 의견 수렴은 끝났지만, 국무회의 의결과 공포가 남아 있습니다. 공포되면 2027년 1월 1일부터 근로자 부담이 0.9%에서 1.0%로 오릅니다. 이 계산기는 인상안을 기본으로 반영하되 0.9%로 되돌려 볼 수 있습니다." } },
+        { "@type": "Question", "name": "월세 세액공제 한도 1,400만원은 2026년 연말정산에도 적용되나요?", "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 2027년 1월 1일 이후 지급하는 월세분부터 적용됩니다. 2026년에 낸 월세로 2027년 1~2월에 하는 연말정산은 종전 한도 1,000만원(최대 170만원)이 그대로 적용됩니다." } },
+        { "@type": "Question", "name": "연금저축·IRP에 900만원을 넣으면 얼마 돌려받나요?", "acceptedAnswer": { "@type": "Answer", "text": "총급여 5,500만원 이하면 15%, 초과면 12%를 세액공제하고, 지방소득세 10%가 함께 줄어 실제 환급 효과는 각각 16.5%, 13.2%입니다. 900만원을 채우면 최대 148만 5,000원 또는 118만 8,000원입니다. 단, 그해 결정세액보다 큰 공제는 환급되지 않습니다." } },
+        { "@type": "Question", "name": "청년 IRP 15%는 누가 받나요?", "acceptedAnswer": { "@type": "Answer", "text": "만 15~34세(군 복무기간 최대 6년 차감) 청년이 2027년 1월 1일 이후 IRP 등 퇴직연금계좌에 납입한 금액입니다. 총급여 5,500만원을 넘어도 15%가 적용됩니다. 다만 연금저축 600만원 부분은 종전 공제율(12%)이 그대로 적용되는 것으로 법문이 읽힙니다." } },
+        { "@type": "Question", "name": "부양가족은 몇 명으로 입력해야 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "본인을 제외하고 기본공제를 받는 배우자·자녀·부모 수를 입력합니다. 2027년부터는 배우자·부양가족의 소득요건이 소득금액 300만원(근로소득만 있으면 총급여 750만원) 이하로 완화될 예정입니다. 소득이 있는 가족은 요건을 확인하세요." } },
+        { "@type": "Question", "name": "이 계산 결과와 실제 급여명세서가 다른 이유는?", "acceptedAnswer": { "@type": "Answer", "text": "세 가지 이유가 있습니다. 첫째, 이 계산은 연간 세액을 12로 나눈 평균이라 매달 원천징수액과 다릅니다. 둘째, 신용카드·의료비·교육비·기부금·주택자금 공제를 반영하지 않았습니다. 셋째, 회사의 보수월액 신고, 정산보험료, 각종 경감(출산·육아휴직 등)에 따라 보험료가 달라질 수 있습니다." } },
+        { "@type": "Question", "name": "2027년 귀속 연말정산은 언제 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "2028년 1~2월에 합니다. 2027년에 낸 월세·연금계좌 납입액·부양가족 변동을 그때 회사에 제출하면 됩니다. 2027년 1월 급여명세서에서는 국민연금이 5.0%로 반영됐는지 먼저 확인해 보세요." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a class="logo" href="./"><i>₩</i>2027 실수령액 계산기</a>
+    <nav aria-label="페이지 안내">
+      <a href="#calc" aria-current="page">계산기</a>
+      <a href="#changes">2027 변경표</a>
+      <a href="#why">계산 원리</a>
+      <a href="#table">연봉별 표</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="화면 밝기 바꾸기">◐</button>
+  </div>
+</header>
+
+<main>
+<h1>2027년 월급 실수령액, 얼마나 달라질까</h1>
+<p class="lede">같은 연봉이라도 2027년에는 4대보험료가 올라 월 실수령액이 대체로 <b>7,000원~2만원</b> 줄어요. 연봉과 가족·월세·연금계좌를 넣으면 2026년과 2027년을 <b>원 단위</b>로 나눠서 보여 드려요. 입력값은 브라우저에서만 계산되고 서버로 보내지 않아요.</p>
+
+<section class="calc" id="calc" aria-label="실수령액 계산기">
+  <!-- ── 입력 ─────────────────────────────────────────── -->
+  <div class="card panel">
+    <div class="field">
+      <div class="fieldhead"><label for="inpSalary">세전 연봉</label><span class="unit">만원</span></div>
+      <div class="salaryline">
+        <input id="inpSalary" type="number" inputmode="numeric" min="0" max="100000" step="10" value="4000" aria-describedby="salaryHint">
+        <span class="wonbig" id="salaryWon">4,000만원</span>
+      </div>
+      <input id="rngSalary" class="rng" type="range" min="1200" max="20000" step="10" value="4000" aria-label="연봉 슬라이더">
+      <div class="chips" role="group" aria-label="연봉 빠른 선택">
+        <button type="button" class="chip" data-sal="3000">3천</button>
+        <button type="button" class="chip" data-sal="4000">4천</button>
+        <button type="button" class="chip" data-sal="5000">5천</button>
+        <button type="button" class="chip" data-sal="7000">7천</button>
+        <button type="button" class="chip" data-sal="10000">1억</button>
+      </div>
+      <p class="hint" id="salaryHint">2027년 최저임금 연환산은 2,683만 5,600원이에요.</p>
+    </div>
+
+    <div class="field">
+      <div class="fieldhead"><label for="inpMeal">비과세 식대 (월)</label><span class="unit">만원</span></div>
+      <div class="inline">
+        <input id="inpMeal" type="number" inputmode="numeric" min="0" max="20" step="1" value="20">
+        <div class="chips" role="group" aria-label="식대 빠른 선택">
+          <button type="button" class="chip" data-meal="20">20만</button>
+          <button type="button" class="chip" data-meal="10">10만</button>
+          <button type="button" class="chip" data-meal="0">없음</button>
+        </div>
+      </div>
+      <p class="hint">월 20만원까지 비과세라 소득세·4대보험 계산에서 빠져요. 2027년에도 20만원이 유지돼요.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <div class="fieldhead"><label id="depLabel">부양가족 (본인 제외)</label></div>
+        <div class="stepper" role="group" aria-labelledby="depLabel">
+          <button type="button" data-step="dep:-1" aria-label="부양가족 줄이기">−</button>
+          <output id="depVal">0</output>
+          <button type="button" data-step="dep:1" aria-label="부양가족 늘리기">+</button>
+        </div>
+        <p class="hint">배우자·자녀·부모 포함(자녀도 세어 주세요). 소득요건 충족자만.</p>
+      </div>
+      <div class="field">
+        <div class="fieldhead"><label id="childLabel">자녀 수 (세액공제)</label></div>
+        <div class="stepper" role="group" aria-labelledby="childLabel">
+          <button type="button" data-step="child:-1" aria-label="자녀 수 줄이기">−</button>
+          <output id="childVal">0</output>
+          <button type="button" data-step="child:1" aria-label="자녀 수 늘리기">+</button>
+        </div>
+        <p class="hint">부양가족에 포함된 자녀 중 2027년 기준 만 10세 이상.</p>
+      </div>
+    </div>
+
+    <details class="adv" id="adv">
+      <summary>고급 설정 — 월세·연금계좌·청년</summary>
+      <div class="field">
+        <div class="fieldhead"><label for="inpRent">월세 (연간 지출)</label><span class="unit">만원</span></div>
+        <input id="inpRent" type="number" inputmode="numeric" min="0" max="2400" step="10" value="0">
+        <div class="chips" role="group" aria-label="월세 빠른 선택">
+          <button type="button" class="chip" data-rent="600">월 50만</button>
+          <button type="button" class="chip" data-rent="960">월 80만</button>
+          <button type="button" class="chip" data-rent="1200">월 100만</button>
+          <button type="button" class="chip" data-rent="0">없음</button>
+        </div>
+        <p class="hint" id="rentHint">무주택 세대주·총급여 8,000만원 이하일 때 세액공제 대상이에요.</p>
+      </div>
+      <div class="field">
+        <div class="fieldhead"><label for="inpPen">연금저축·IRP 납입액 (연간)</label><span class="unit">만원</span></div>
+        <input id="inpPen" type="number" inputmode="numeric" min="0" max="1800" step="10" value="0">
+        <div class="chips" role="group" aria-label="연금 납입액 빠른 선택">
+          <button type="button" class="chip" data-pen="300">300만</button>
+          <button type="button" class="chip" data-pen="600">600만</button>
+          <button type="button" class="chip" data-pen="900">900만</button>
+          <button type="button" class="chip" data-pen="0">없음</button>
+        </div>
+        <p class="hint" id="penHint">세액공제는 연 900만원까지(연금저축 600만 + IRP 합산)예요.</p>
+      </div>
+      <label class="check"><input type="checkbox" id="chkYouth"> <span>청년이에요 (만 15~34세, 군 복무 최대 6년 차감)</span></label>
+    </details>
+
+    <div class="drow">
+      <div>
+        <b>2027년 고용보험 1.0% 반영</b>
+        <p class="hint">시행령 개정안(2026.9.22. 입법예고) 기준이에요. 끄면 현행 0.9%로 계산해요.</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="chkEmp" checked>
+        <span aria-hidden="true"></span>
+        <em class="sr">고용보험 인상안 반영</em>
+      </label>
+    </div>
+    <p class="tiny">2027년 12월 13일 기준 공포 전 항목(고용보험 1.0%·장기요양 0.9994%·월세 1,400만·청년 IRP 15%)은 배지로 표시해요.</p>
+  </div>
+
+  <!-- ── 결과 ─────────────────────────────────────────── -->
+  <section class="card hero" aria-live="polite" aria-label="계산 결과">
+      <div class="heroTop">
+        <span class="heroLabel">2027년 월 실수령액</span>
+        <span class="heroBadges" id="heroBadges"></span>
+      </div>
+      <div class="heroNum"><strong id="net2027">—</strong><span>원</span></div>
+      <div class="heroDiff" id="heroDiff"></div>
+      <div class="heroGrid">
+        <div><span>2026년</span><b id="net2026">—</b></div>
+        <div><span>연간 차이</span><b id="diffYear">—</b></div>
+      </div>
+      <div class="heroActions">
+        <button type="button" class="btn main" id="shareBtn">결과 공유</button>
+        <button type="button" class="btn" id="resetBtn">초기화</button>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card tabsCard">
+      <div class="tabs" role="tablist" aria-label="결과 보기">
+        <button role="tab" id="tab-sum" aria-controls="pane-sum" aria-selected="true" tabindex="0">요약</button>
+        <button role="tab" id="tab-detail" aria-controls="pane-detail" aria-selected="false" tabindex="-1">상세 내역</button>
+        <button role="tab" id="tab-change" aria-controls="pane-change" aria-selected="false" tabindex="-1">항목별 변화</button>
+      </div>
+
+      <div class="pane" id="pane-sum" role="tabpanel" aria-labelledby="tab-sum">
+        <h2 class="paneTitle">2026 → 2027, 무엇이 얼마나 달라졌나</h2>
+        <div class="waterfall" id="waterfall"></div>
+        <div class="tableWrap">
+          <table class="cmp">
+            <caption>연간 비교 · 입력한 조건 기준</caption>
+            <thead><tr><th scope="col">구분</th><th scope="col">2026년</th><th scope="col">2027년</th><th scope="col">변화</th></tr></thead>
+            <tbody id="annualTable"></tbody>
+          </table>
+        </div>
+        <div id="savingCards"></div>
+      </div>
+
+      <div class="pane" id="pane-detail" role="tabpanel" aria-labelledby="tab-detail" hidden>
+        <h2 class="paneTitle">월급에서 빠지는 돈, 항목별로</h2>
+        <div class="tableWrap">
+          <table class="cmp">
+            <caption>월 기준 내역 (소득세는 연간 세액의 1/12 평균)</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">2026년</th><th scope="col">2027년</th><th scope="col">변화</th></tr></thead>
+            <tbody id="detailTable"></tbody>
+          </table>
+        </div>
+        <h2 class="paneTitle">소득공제부터 결정세액까지</h2>
+        <div class="tableWrap">
+          <table class="cmp">
+            <caption>연간 세금 계산 과정</caption>
+            <thead><tr><th scope="col">단계</th><th scope="col">2026년</th><th scope="col">2027년</th><th scope="col">변화</th></tr></thead>
+            <tbody id="taxTable"></tbody>
+          </table>
+        </div>
+        <p class="note" id="planNote"></p>
+      </div>
+
+      <div class="pane" id="pane-change" role="tabpanel" aria-labelledby="tab-change" hidden>
+        <h2 class="paneTitle">항목별 요율 변화와 확정도</h2>
+        <div class="grades" id="gradeLegend"></div>
+        <div class="changelist" id="changeList"></div>
+      </div>
+    </section>
+</section>
+
+<div class="mini" id="miniBar" aria-hidden="true">
+  <span>2027 월 실수령</span><b id="miniNet">—</b><i id="miniDiff">—</i>
+</div>
+
+<p class="trust">
+  <b>이 계산의 한계</b> — 월 실수령액은 <b>연간 결정세액을 12로 나눈 평균</b>이에요. 실제 급여명세서의 소득세는 근로소득 간이세액표에 따라 매달 다르고 다음 해 2월 연말정산에서 정산돼요. 신용카드·의료비·교육비·기부금·주택자금 공제는 반영하지 않아서, 해당 공제가 있으면 실제 세금은 더 낮아져요.
+</p>
+
+<!-- ── 2027 변경표 ───────────────────────────────────── -->
+<section id="changes">
+  <h2>2027년에 실제로 달라지는 것</h2>
+  <p>2027년 1월 1일부터 적용되는 항목을 정리했어요. <b>확정</b>은 법률·고시로 이미 정해진 것, <b>의결·대기</b>는 위원회 의결만 끝난 것, <b>공포 전</b>은 국회는 통과했지만 아직 공포되지 않은 것이에요.</p>
+  <div class="tableWrap">
+    <table class="data">
+      <caption>2026년 → 2027년 주요 제도 변화</caption>
+      <thead><tr><th scope="col">항목</th><th scope="col">2026년</th><th scope="col">2027년</th><th scope="col">적용 시점</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><td>국민연금 본인 부담</td><td>4.75%</td><td><b>5.00%</b></td><td>2027.1.1.</td><td><span class="tag ok">확정</span></td></tr>
+        <tr><td>건강보험료율</td><td>7.19%</td><td>7.19%</td><td>2027.1.1.</td><td><span class="tag ok">동결 확정</span></td></tr>
+        <tr><td>장기요양 (건보료 대비)</td><td>13.14%</td><td><b>13.90%</b></td><td>2027.1.1.</td><td><span class="tag wait">의결·시행령 대기</span></td></tr>
+        <tr><td>고용보험 (실업급여)</td><td>1.8% (각 0.9%)</td><td><b>2.0% (각 1.0%)</b></td><td>2027.1.1.(예정)</td><td><span class="tag warn">입법예고·공포 전</span></td></tr>
+        <tr><td>최저임금</td><td>10,320원</td><td><b>10,700원</b></td><td>2027.1.1.</td><td><span class="tag ok">확정</span></td></tr>
+        <tr><td>월세 세액공제 한도</td><td>1,000만원</td><td><b>1,400만원</b></td><td>2027.1.1. 이후 지급분</td><td><span class="tag warn">국회 의결·공포 전</span></td></tr>
+        <tr><td>월세 세액공제 청년 공제율</td><td>없음</td><td><b>17%</b> (2029년 말까지)</td><td>2027.1.1. 이후 지급분</td><td><span class="tag warn">국회 의결·공포 전</span></td></tr>
+        <tr><td>청년 IRP 세액공제율</td><td>12% (총급여 5,500만 초과)</td><td><b>15%</b> (소득 무관)</td><td>2027.1.1. 이후 납입분</td><td><span class="tag warn">국회 의결·공포 전</span></td></tr>
+        <tr><td>기본공제 대상자 소득요건</td><td>100만 / 500만</td><td><b>300만 / 750만</b></td><td>부칙 확인 필요</td><td><span class="tag warn">국회 의결·공포 전</span></td></tr>
+        <tr><td>자녀세액공제 연령 기준</td><td>9세 이상</td><td><b>10세 이상</b></td><td>2027 귀속</td><td><span class="tag ok">확정</span></td></tr>
+        <tr><td>비과세 식대</td><td>월 20만원</td><td>월 20만원</td><td>—</td><td><span class="tag ok">확정</span></td></tr>
+        <tr><td>연금계좌 공제 한도</td><td>900만원</td><td>900만원</td><td>—</td><td><span class="tag ok">확정</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── 계산 원리 6절 ─────────────────────────────────── -->
+<section id="why">
+  <h2>2027년 실수령액은 왜 줄어들까 — 계산 원리 해설</h2>
+
+  <article class="prose">
+    <h3>① 월급에서 빠지는 돈은 네 가지다</h3>
+    <p>직장인의 월급에서 매달 빠지는 돈은 크게 <b>4대보험료(국민연금·건강보험·장기요양·고용보험)</b>와 <b>소득세·지방소득세</b>예요. 이 중 2027년에 오르는 것은 세금이 아니라 보험료예요. 소득세는 오히려 조금 줄어요. 보험료를 더 내면 그만큼 소득공제가 늘어 과세표준이 낮아지기 때문이에요.</p>
+    <p>연봉 4,000만원을 기준으로 보면 보험료는 월 11,820원 늘고, 소득세·지방소득세는 월 1,950원 줄어요. 두 숫자를 더하면 월 9,870원, 1년이면 118,440원이 줄어드는 구조예요. 보험료 인상분이 세금 감소분보다 항상 크기 때문에, 특별한 절세 수단이 없으면 실수령액은 줄어요.</p>
+
+    <h3>② 국민연금은 법에 정해진 일정대로 오른다</h3>
+    <p>2025년 4월 국민연금법이 개정되면서 보험료율은 2026년 9.5%를 시작으로 매년 0.5%포인트씩 올라 2033년 13%가 돼요. 2027년은 두 번째 해로 <b>10.0%</b>이고, 직장인은 회사와 절반씩 나누므로 <b>본인 부담은 4.75%에서 5.0%로 0.25%포인트</b> 올라요. 여기서 많이 헷갈리는 부분이 있어요. 뉴스에 나오는 "13%"는 2033년 숫자이고, 2027년에 실제로 적용되는 비율은 법 본문이 아니라 <b>부칙의 경과특례</b>에 따로 적혀 있어요.</p>
+    <p>국민연금은 소득 전체에 무한정 매기지 않아요. <b>기준소득월액</b>이라는 기준에 상한과 하한이 있어요. 2026년 7월부터 2027년 6월까지는 하한 41만원, 상한 659만원이에요. 월급이 659만원을 넘어도 보험료는 659만원까지만 계산돼요. 그래서 연봉 1억원과 1억 5,000만원의 국민연금 본인 부담은 월 32만 9,500원으로 같아요. 이 계산기도 2027년 7월 이후 새 고시 전까지는 659만원을 그대로 적용했어요.</p>
+
+    <h3>③ 건강보험은 동결, 장기요양만 오른다</h3>
+    <p>2027년 건강보험료율은 2026년과 같은 7.19%로 동결됐어요. 직장인 본인 부담은 3.595%예요. 그런데 건강보험료와 함께 고지되는 <b>장기요양보험료</b>는 별도 위원회에서 정해요. 2027년 장기요양보험료율은 소득 대비 0.9994%로, 건강보험료 대비로는 13.90%예요(2026년 13.14%). 장기요양보험료는 월급에 직접 곱하는 것이 아니라 <b>건강보험료에 비율을 곱해서</b> 계산해요. 그래서 건강보험료가 같아도 장기요양보험료는 올라요.</p>
+    <p>연봉 4,000만원이면 건강보험료는 월 112,640원으로 그대로지만, 장기요양보험료는 14,800원에서 15,650원으로 월 850원 늘어요. 금액만 보면 작아 보이지만, 연봉이 높을수록 건강보험료가 커지므로 장기요양 인상폭도 함께 커져요.</p>
+
+    <h3>④ 고용보험은 아직 확정 전이다</h3>
+    <p>고용보험 실업급여 보험료율은 현행 1.8%(노사 각 0.9%)예요. 정부는 2027년부터 2.0%(각 1.0%)로 올리는 시행령 개정안을 2026년 9월 22일 입법예고했어요. 국회를 거치는 법률이 아니라 대통령령이라, <b>국무회의 의결과 공포가 있어야 확정</b>돼요. 2026년 12월 13일 기준으로는 아직 공포되지 않았어요. 이 계산기는 인상안을 기본으로 반영하되, 화면에서 "공포 전"임을 표시하고 스위치로 0.9%로 되돌려 볼 수 있게 했어요. 연봉 4,000만원 기준으로 0.9%가 유지되면 2027년 감소폭은 월 9,870원에서 6,740원으로 줄어요.</p>
+    <p>참고로 2027년 1월 1일부터 고용보험료 산정 기준이 "전년도 월평균보수"에서 "해당 연도 월 보수"로 바뀌어요. 이 계산기는 처음부터 월 보수를 기준으로 계산하므로 그 변경과 결과가 같아요.</p>
+
+    <h3>⑤ 소득세는 이렇게 계산된다</h3>
+    <p>소득세는 ①연봉에서 비과세(식대 월 20만원)를 뺀 <b>총급여</b> → ②근로소득공제 → ③국민연금·건강보험·장기요양·고용보험·인적공제 등 <b>소득공제</b> → ④<b>과세표준</b> → ⑤기본세율(6~45%) → ⑥<b>산출세액</b> → ⑦근로소득세액공제·연금계좌·월세·자녀·표준세액공제 → ⑧<b>결정세액</b> → ⑨지방소득세 10% 순서로 계산돼요.</p>
+    <p>여기서 중요한 점은 <b>국민연금은 연금보험료공제, 건강·장기요양·고용보험은 특별소득공제</b>로 성격이 다르다는 것이에요. 표준세액공제 13만원을 받으려면 특별소득공제(보험료)를 포기해야 하지만, 국민연금 공제는 그대로 남아요. 이 계산기는 세 가지 조합(보험료공제+월세 / 표준세액공제 / 월세만)을 모두 계산해 <b>세금이 가장 적게 나오는 쪽</b>을 자동으로 골라요. 연봉 3,000만원 이하 구간에서는 표준세액공제가 유리한 경우가 실제로 나와요.</p>
+
+    <h3>⑥ 월 실수령액과 급여명세서는 왜 다를까</h3>
+    <p>이 계산기의 월 실수령액은 <b>연간 결정세액을 12로 나눈 평균</b>이에요. 실제 회사는 근로소득 간이세액표에 따라 매달 소득세를 떼고, 다음 해 2월 연말정산에서 차액을 정산해요. 연금계좌·월세 공제를 많이 받는 사람은 평소에 세금을 더 떼이고 연말에 돌려받아요. 그래서 평소 급여명세서와 이 계산기의 숫자가 몇만원 차이 나는 것은 정상이에요.</p>
+    <p>또 신용카드·의료비·교육비·기부금·주택자금 공제는 0으로 두었어요. 이런 공제가 있는 분은 실제 세금이 계산보다 낮고, 실수령액은 더 높아요. 반대로 회사가 신고한 보수월액이 실제와 다르거나 정산보험료가 붙으면 보험료가 조금 달라질 수 있어요.</p>
+  </article>
+</section>
+
+<!-- ── 연봉별 표 ─────────────────────────────────────── -->
+<section id="table">
+  <h2>연봉별 2026·2027 월 실수령액</h2>
+  <p>부양가족 없음(본인만), 식대 월 20만원, 월세·연금 납입 없음, 2027년 고용보험 1.0% 반영 기준이에요. 내 조건과 다르면 위 계산기에 직접 넣어 보세요.</p>
+  <div class="tableWrap">
+    <table class="data num">
+      <caption>연봉별 월 실수령액 비교 (단위: 원)</caption>
+      <thead><tr><th scope="col">세전 연봉</th><th scope="col">2026년</th><th scope="col">2027년</th><th scope="col">월 변화</th><th scope="col">연 변화</th></tr></thead>
+      <tbody>
+        <tr><td>3,000만원</td><td>2,245,121</td><td>2,236,868</td><td class="down">−8,253</td><td class="down">−99,032</td></tr>
+        <tr><td>4,000만원</td><td>2,912,441</td><td>2,902,571</td><td class="down">−9,870</td><td class="down">−118,440</td></tr>
+        <tr><td>5,000만원</td><td>3,553,762</td><td>3,541,262</td><td class="down">−12,500</td><td class="down">−150,000</td></tr>
+        <tr><td>6,000만원</td><td>4,188,819</td><td>4,173,698</td><td class="down">−15,122</td><td class="down">−181,460</td></tr>
+        <tr><td>8,000만원</td><td>5,403,702</td><td>5,385,744</td><td class="down">−17,958</td><td class="down">−215,500</td></tr>
+        <tr><td>1억원</td><td>6,587,093</td><td>6,567,347</td><td class="down">−19,747</td><td class="down">−236,960</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">표시값은 원 단위 반올림이라 계산기 내부값과 1원 차이날 수 있어요. 고용보험이 0.9%로 유지되면 5,000만원 기준 변화는 −8,540원으로 줄어요.</p>
+</section>
+
+<!-- ── 요율·한도 표 ──────────────────────────────────── -->
+<section id="rates">
+  <h2>계산에 쓴 요율과 한도</h2>
+  <div class="tableWrap">
+    <table class="data">
+      <caption>4대보험 근로자 본인 부담 요율</caption>
+      <thead><tr><th scope="col">항목</th><th scope="col">2026년</th><th scope="col">2027년</th><th scope="col">산정 기준</th></tr></thead>
+      <tbody>
+        <tr><td>국민연금</td><td>4.75%</td><td>5.00%</td><td>기준소득월액(하한 41만~상한 659만)</td></tr>
+        <tr><td>건강보험</td><td>3.595%</td><td>3.595%</td><td>보수월액 × 7.19% × 50%</td></tr>
+        <tr><td>장기요양</td><td>건보료의 13.14%</td><td>건보료의 13.90%</td><td>건강보험료 × (장기요양요율 ÷ 건강보험요율)</td></tr>
+        <tr><td>고용보험</td><td>0.90%</td><td>1.00% (공포 전)</td><td>월 보수 × 요율(노사 각 50%)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tableWrap">
+    <table class="data num">
+      <caption>기본세율 (과세표준, 누진공제)</caption>
+      <thead><tr><th scope="col">과세표준</th><th scope="col">세율</th><th scope="col">누진공제</th></tr></thead>
+      <tbody>
+        <tr><td>1,400만원 이하</td><td>6%</td><td>0</td></tr>
+        <tr><td>1,400만~5,000만원</td><td>15%</td><td>1,260,000</td></tr>
+        <tr><td>5,000만~8,800만원</td><td>24%</td><td>5,760,000</td></tr>
+        <tr><td>8,800만~1억5,000만원</td><td>35%</td><td>15,440,000</td></tr>
+        <tr><td>1억5,000만~3억원</td><td>38%</td><td>19,940,000</td></tr>
+        <tr><td>3억~5억원</td><td>40%</td><td>25,940,000</td></tr>
+        <tr><td>5억~10억원</td><td>42%</td><td>35,940,000</td></tr>
+        <tr><td>10억원 초과</td><td>45%</td><td>65,940,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tableWrap">
+    <table class="data num">
+      <caption>근로소득세액공제 한도</caption>
+      <thead><tr><th scope="col">총급여</th><th scope="col">한도</th></tr></thead>
+      <tbody>
+        <tr><td>3,300만원 이하</td><td>740,000</td></tr>
+        <tr><td>3,300만~7,000만원</td><td>740,000 − (총급여−3,300만)×8/1000, 최저 660,000</td></tr>
+        <tr><td>7,000만~1억2,000만원</td><td>660,000 − (총급여−7,000만)×1/2, 최저 500,000</td></tr>
+        <tr><td>1억2,000만원 초과</td><td>500,000 − (총급여−1억2,000만)×1/2, 최저 200,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── 절세 체크리스트 ───────────────────────────────── -->
+<section id="checklist">
+  <h2>줄어드는 걸 되돌리는 세 가지 — 2027년 절세 체크리스트</h2>
+  <ol class="check">
+    <li><b>연금계좌 900만원 채우기.</b> 총급여 5,500만원 이하면 15%, 넘으면 12% 세액공제에 지방소득세 10%가 함께 줄어 실제 환급 효과는 16.5%·13.2%예요. 900만원이면 최대 148만 5,000원이에요.</li>
+    <li><b>월세 세액공제 서류 챙기기.</b> 2027년 지급분부터 한도가 1,400만원으로 늘고, 청년은 17%가 적용돼요. 무주택 세대주 요건과 주민등록등본·임대차계약서·월세 지급 증빙을 미리 준비하세요. 현금영수증이나 계좌이체 내역이 가장 확실해요.</li>
+    <li><b>청년이면 IRP를 확인하기.</b> 만 15~34세는 2027년부터 IRP 납입분에 15%가 적용돼 총급여 5,500만원을 넘어도 우대를 받아요. 900만원을 IRP로 넣으면 2026년보다 연 29만 7,000원을 더 돌려받는 계산이에요.</li>
+  </ol>
+  <p><b>2027년 1월 급여명세서에서 확인할 것:</b> 국민연금이 5.0%로 올랐는지, 장기요양보험료가 늘었는지, 고용보험이 1.0%로 반영됐는지. 세 항목이 모두 반영됐다면 이 계산기의 2027년 숫자와 거의 같아야 해요.</p>
+</section>
+
+<!-- ── FAQ ──────────────────────────────────────────── -->
+<section id="faq">
+  <h2>자주 묻는 질문</h2>
+  <details open><summary>Q1. 월급이 그대로인데 2027년 실수령액이 왜 줄어드나요?</summary>
+    <p>세금이 아니라 4대보험료가 오르기 때문입니다. 국민연금 본인 부담이 4.75%에서 5.0%로 0.25%포인트 오르고, 장기요양보험료율이 건강보험료 대비 13.14%에서 13.90%로, 고용보험이 0.9%에서 1.0%로(공포 전) 오릅니다. 연봉 4,000만원 기준으로 월 11,820원이 늘고, 보험료 소득공제 증가로 소득세가 월 1,950원 줄어 순액은 월 9,870원 감소합니다.</p></details>
+  <details><summary>Q2. 국민연금 0.25%포인트면 월 얼마인가요?</summary>
+    <p>월 보수월액(비과세 제외)에 0.25%를 곱한 금액입니다. 월 보수월액 300만원이면 7,500원, 400만원이면 10,000원 수준입니다. 다만 국민연금은 기준소득월액 상한(2026년 7월~2027년 6월 659만원)이 있어 월 보수월액이 659만원을 넘으면 인상폭이 월 16,480원(10원 절사 후)에서 멈춥니다.</p></details>
+  <details><summary>Q3. 건강보험료율은 동결이라는데 왜 보험료가 오르나요?</summary>
+    <p>건강보험료 자체는 7.19%로 그대로입니다. 함께 고지되는 장기요양보험료율이 소득 대비 0.9448%에서 0.9994%로 오르기 때문입니다. 장기요양보험료는 건강보험료의 13.14%에서 13.90%로 계산됩니다.</p></details>
+  <details><summary>Q4. 고용보험 1.0%는 확정인 건가요?</summary>
+    <p>2026년 12월 13일 기준으로는 확정이 아닙니다. 고용노동부가 2026년 9월 22일 시행령 개정안을 입법예고했고 의견 수렴은 끝났지만, 국무회의 의결과 공포가 남아 있습니다. 공포되면 2027년 1월 1일부터 근로자 부담이 0.9%에서 1.0%로 오릅니다. 이 계산기는 인상안을 기본으로 반영하되 0.9%로 되돌려 볼 수 있습니다.</p></details>
+  <details><summary>Q5. 월세 세액공제 한도 1,400만원은 2026년 연말정산에도 적용되나요?</summary>
+    <p>아닙니다. 2027년 1월 1일 이후 지급하는 월세분부터 적용됩니다. 2026년에 낸 월세로 2027년 1~2월에 하는 연말정산은 종전 한도 1,000만원(최대 170만원)이 그대로 적용됩니다. 새 한도는 2028년 초 연말정산(2027년 귀속)에서 처음 적용됩니다.</p></details>
+  <details><summary>Q6. 연금저축·IRP에 900만원을 넣으면 얼마 돌려받나요?</summary>
+    <p>총급여 5,500만원 이하면 15%, 초과면 12%를 세액공제하고, 지방소득세 10%가 함께 줄어 실제 환급 효과는 각각 16.5%, 13.2%입니다. 900만원을 채우면 최대 148만 5,000원 또는 118만 8,000원입니다. 단, 그해 결정세액보다 큰 공제는 환급되지 않습니다.</p></details>
+  <details><summary>Q7. 청년 IRP 15%는 누가 받나요?</summary>
+    <p>만 15~34세(군 복무기간 최대 6년 차감) 청년이 2027년 1월 1일 이후 IRP 등 퇴직연금계좌에 납입한 금액입니다. 총급여 5,500만원을 넘어도 15%가 적용됩니다. 다만 연금저축 600만원 부분은 종전 공제율(12%)이 그대로 적용되는 것으로 법문이 읽힙니다.</p></details>
+  <details><summary>Q8. 부양가족은 몇 명으로 입력해야 하나요?</summary>
+    <p>본인을 제외하고 기본공제를 받는 배우자·자녀·부모 수를 입력합니다. 2027년부터는 배우자·부양가족의 소득요건이 소득금액 300만원(근로소득만 있으면 총급여 750만원) 이하로 완화될 예정입니다. 소득이 있는 가족은 요건을 확인하세요.</p></details>
+  <details><summary>Q9. 이 계산 결과와 실제 급여명세서가 다른 이유는?</summary>
+    <p>세 가지 이유가 있습니다. ①이 계산은 연간 세액을 12로 나눈 평균이라 매달 원천징수액과 다릅니다. ②신용카드·의료비·교육비·기부금·주택자금 공제를 반영하지 않았습니다. ③회사의 보수월액 신고, 정산보험료, 각종 경감(출산·육아휴직 등)에 따라 보험료가 달라질 수 있습니다.</p></details>
+  <details><summary>Q10. 2027년 귀속 연말정산은 언제 하나요?</summary>
+    <p>2028년 1~2월에 합니다. 2027년에 낸 월세·연금계좌 납입액·부양가족 변동을 그때 회사에 제출하면 됩니다. 2027년 1월 급여명세서에서는 국민연금이 5.0%로 반영됐는지 먼저 확인해 보세요.</p></details>
+</section>
+
+<!-- ── 출처 ─────────────────────────────────────────── -->
+<section id="sources">
+  <h2>공식 출처</h2>
+  <h3>법령·고시</h3>
+  <ol class="src">
+    <li>국민연금법 [법률 제20903호, 2025.4.2., 시행 2026.1.1.] 제88조·부칙 제4조 — <a href="https://www.law.go.kr/법령/국민연금법" rel="nofollow noopener" target="_blank">law.go.kr</a></li>
+    <li>국민연금 기준소득월액 하한액과 상한액 [보건복지부고시 제2026-31호, 2026.2.2., 시행 2026.7.1.] — <a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000274228" rel="nofollow noopener" target="_blank">law.go.kr</a></li>
+    <li>국민연금공단 「기준소득월액 상한액과 하한액」 — <a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do" rel="nofollow noopener" target="_blank">nps.or.kr</a></li>
+    <li>국민건강보험법 시행령 [대통령령 제36867호, 시행 2026.12.1.] 제44조·제76조 — <a href="https://www.law.go.kr/법령/국민건강보험법시행령" rel="nofollow noopener" target="_blank">law.go.kr</a></li>
+    <li>노인장기요양보험법 제9조·시행령 제4조 — <a href="https://www.law.go.kr/법령/노인장기요양보험법" rel="nofollow noopener" target="_blank">law.go.kr</a></li>
+    <li>고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령 [대통령령 제35935호] 제12조 — <a href="https://www.law.go.kr/법령/고용보험및산업재해보상보험의보험료징수등에관한법률시행령" rel="nofollow noopener" target="_blank">law.go.kr</a></li>
+    <li>2027년 적용 최저임금 고시 [고용노동부고시 제2026-60호, 2026.8.5.] — <a href="https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000283564" rel="nofollow noopener" target="_blank">law.go.kr</a></li>
+    <li>2026년 적용 최저임금 고시 [고용노동부고시 제2025-47호] — <a href="https://www.minimumwage.go.kr" rel="nofollow noopener" target="_blank">minimumwage.go.kr</a></li>
+    <li>월별 건강보험료액의 상한과 하한에 관한 고시 [보건복지부고시 제2025-222호] — <a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000270472" rel="nofollow noopener" target="_blank">law.go.kr</a></li>
+    <li>소득세법 제47조·제50조·제51조의3·제52조·제55조·제59조·제59조의2·제59조의3·제59조의4 — <a href="https://www.law.go.kr/법령/소득세법" rel="nofollow noopener" target="_blank">law.go.kr</a></li>
+    <li>조세특례제한법 제95조의2(월세액 세액공제) — <a href="https://www.law.go.kr/법령/조세특례제한법" rel="nofollow noopener" target="_blank">law.go.kr</a></li>
+    <li>지방세법 제103조의13(특별징수) — <a href="https://www.law.go.kr/법령/지방세법" rel="nofollow noopener" target="_blank">law.go.kr</a></li>
+  </ol>
+  <h3>정부 보도자료·의결</h3>
+  <ol class="src" start="13">
+    <li>보건복지부, 「2026년 건강보험료율 7.19%로 결정」(2025.8.28.) — <a href="https://www.mohw.go.kr" rel="nofollow noopener" target="_blank">mohw.go.kr</a></li>
+    <li>보건복지부, 「2027년도 건강보험료율 7.19%로 동결」(2026.9.8. 건정심) — <a href="https://www.mohw.go.kr" rel="nofollow noopener" target="_blank">mohw.go.kr</a></li>
+    <li>보건복지부, 「2026년 제5차 장기요양위원회」(2026.10.30., 2027년 0.9994%) — <a href="https://www.mohw.go.kr" rel="nofollow noopener" target="_blank">mohw.go.kr</a></li>
+    <li>고용노동부, 「고용보험 제도개편 방안」(2026.9.1.) 및 시행령 개정안 입법예고(공고 제2026-450호, 2026.9.22.) — <a href="https://www.moleg.go.kr" rel="nofollow noopener" target="_blank">moleg.go.kr</a></li>
+    <li>국회 의안정보시스템, 조세특례제한법 일부개정법률안(대안) 제2223419호, 2026.12.2. 본회의 의결 — <a href="https://likms.assembly.go.kr" rel="nofollow noopener" target="_blank">likms.assembly.go.kr</a></li>
+    <li>국회 의안정보시스템, 소득세법 일부개정법률안(대안), 2026.12.2. 본회의 의결(청년 IRP 15%·기본공제 요건) — <a href="https://likms.assembly.go.kr" rel="nofollow noopener" target="_blank">likms.assembly.go.kr</a></li>
+    <li>재정경제부, 「2026년 세제개편안」 및 국회 통과 보도참고자료(2026.12.3.) — <a href="https://www.mofe.go.kr" rel="nofollow noopener" target="_blank">mofe.go.kr</a></li>
+  </ol>
+  <h3>계산 대조</h3>
+  <ol class="src" start="20">
+    <li>국세청 「과세표준 및 세율 적용(근로소득공제)」 — <a href="https://www.nts.go.kr" rel="nofollow noopener" target="_blank">nts.go.kr</a></li>
+    <li>국세청 「세액계산요령(종합소득세 세율표)」 — <a href="https://www.nts.go.kr" rel="nofollow noopener" target="_blank">nts.go.kr</a></li>
+    <li>국세청 「표준세액공제 Q&amp;A」 — <a href="https://call.nts.go.kr" rel="nofollow noopener" target="_blank">call.nts.go.kr</a></li>
+    <li>4대사회보험 정보연계센터 모의계산 — <a href="https://www.4insure.or.kr/pbiz/ntcn/inscSmlCalcView.do" rel="nofollow noopener" target="_blank">4insure.or.kr</a></li>
+  </ol>
+</section>
+
+<section id="disclaimer" class="disclaimer">
+  <p><b>기준일</b> 2026년 12월 13일. 이 페이지는 공개된 법령·고시·정부 보도자료·국회 의결 자료를 바탕으로 한 <b>참고용 시뮬레이션</b>이며 세무·재무 자문이 아닙니다. 개인의 실제 세액·보험료는 회사의 신고 내용, 부양가족 소득요건, 각종 공제·감면·정산에 따라 달라질 수 있습니다.</p>
+  <p><b>확정 전 항목</b> 2027년 고용보험료율 1.0%(시행령 공포 전), 장기요양보험료율 0.9994%(시행령 개정 전), 월세 세액공제 한도 1,400만원 및 청년 17%, 청년 IRP 15%(국회 의결·공포 전)는 작성 시점에 최종 공포되지 않았습니다. 공포 내용에 따라 달라질 수 있습니다.</p>
+  <p><b>개인정보</b> 모든 계산은 이용자의 브라우저에서만 이루어지며, 입력한 연봉·월세 등의 값은 서버로 전송·저장되지 않습니다. 공유 링크를 만들 때도 값은 주소(URL)에만 붙습니다.</p>
+  <p><b>알려진 단순화</b> ①2026년 상반기 국민연금 상한(637만원) 대신 659만원을 적용했습니다. ②2027년 7월 이후 상한은 미고시라 659만원으로 가정했습니다. ③건강보험 보수월액 상·하한은 2026년 고시값을 사용했습니다. ④근로소득 간이세액표와 신용카드·의료비·교육비·기부금·주택자금 공제는 반영하지 않았습니다. ⑤부양가족은 모두 소득요건을 충족한다고 가정했습니다.</p>
+</section>
+
+<section class="more">
+  <h2>다른 계산기</h2>
+  <div class="cards">
+    <a class="toolcard" href="../index.html"><b>위험물 지정수량 계산기</b><span>휘발유·경유 등 품명과 수량으로 지정수량 배수 합계를 계산해요.</span></a>
+    <a class="toolcard" href="#calc"><b>내 조건으로 다시 계산</b><span>연봉·월세·연금계좌를 바꿔 2027년 실수령액을 확인해요.</span></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>2027 실수령액 계산기 · 기준 2026-12-13</span>
+    <a href="../index.html">지정수량 계산기</a>
+    <a href="../privacy.html">개인정보처리방침</a>
+    <a href="../contact.html">문의</a>
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
