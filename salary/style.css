@@ -254,6 +254,12 @@ footer a:hover{color:var(--ink)}
   .wf{grid-template-columns:76px minmax(0,1fr) 92px;font-size:12.5px}
   .more .cards{grid-template-columns:1fr}
 }
+@media(max-width:430px){
+  table{font-size:12px}
+  th,td{padding:7px 7px}
+  caption{font-size:12px;padding:7px 9px}
+  .heroGrid b{font-size:15px}
+}
 @media(max-width:400px){
   .heroNum strong{font-size:32px}
   .grid2{grid-template-columns:1fr 1fr}
