@@ -117,7 +117,7 @@ function renderWaterfall({ r }) {
   const dm = roundHE(r.diff.net);
   $('waterfall').innerHTML =
     html +
-    `<div class="wf total"><span class="k">월 실수령</span><span class="track"><i class="fill ${dm > 0 ? 'minus' : dm < 0 ? 'plus' : 'zero'}" style="width:100%"></i></span><span class="v ${cls(dm)}">${signed(dm)}${absFmt(dm)}원</span></div>` +
+    `<div class="wf total"><span class="k">월 실수령</span><span class="track"><i class="fill net" style="width:${Math.max(6, (Math.abs(dm) / max) * 100)}%"></i></span><span class="v ${cls(dm)}">${signed(dm)}${absFmt(dm)}원</span></div>` +
     `<p class="note">막대는 <b>빠지는 돈</b>의 변화예요. 보험료가 늘어난 만큼(빨강) 실수령은 줄고, 세금이 줄어든 만큼(초록) 실수령이 늘어요.</p>`;
 }
 
@@ -504,10 +504,16 @@ function bind() {
     try { localStorage.setItem('salary-theme', next); } catch {}
   });
 
-  // 모바일 요약바 → 결과로 이동
+  // 모바일 요약바 → 결과로 이동, 히어로가 보이면 숨김
   $('miniBar').addEventListener('click', () => {
     document.querySelector('.hero').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(
+      (entries) => $('miniBar').classList.toggle('hide', entries[0].isIntersecting),
+      { rootMargin: '0px 0px -20% 0px' }
+    ).observe(document.querySelector('.hero'));
+  }
 }
 
 function markChips(kind, val) {

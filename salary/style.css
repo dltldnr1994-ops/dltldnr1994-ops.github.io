@@ -145,11 +145,12 @@ input[type=number]:focus-visible,button:focus-visible,a:focus-visible,summary:fo
 .waterfall{display:grid;gap:9px;margin-bottom:16px}
 .wf{display:grid;grid-template-columns:88px minmax(0,1fr) 96px;align-items:center;gap:8px;font-size:13.5px}
 .wf .k{color:var(--soft)}
-.wf .track{position:relative;height:10px;border-radius:999px;background:var(--panel);overflow:hidden}
+.wf .track{position:relative;height:11px;border-radius:999px;background:var(--panel);overflow:hidden}
 .wf .fill{position:absolute;top:0;bottom:0;border-radius:999px}
 .wf .fill.plus{left:0;background:linear-gradient(90deg,var(--down),light-dark(#ef7a6a,#ff9b8a))}
 .wf .fill.minus{left:0;background:var(--up)}
 .wf .fill.zero{left:0;width:100%;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 12px)}
+.wf .fill.net{background:var(--brand);opacity:.55}
 .wf .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .wf .v.plus{color:var(--down)}
 .wf .v.minus{color:var(--up)}
@@ -236,6 +237,7 @@ footer a:hover{color:var(--ink)}
 
 /* 모바일 하단 요약바 */
 .mini{display:none}
+.mini.hide{display:none!important}
 
 @media(max-width:860px){
   .calc{grid-template-areas:"input" "hero" "tabs";grid-template-columns:minmax(0,1fr)}
