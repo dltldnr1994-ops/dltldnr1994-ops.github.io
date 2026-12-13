@@ -117,7 +117,7 @@ function renderWaterfall({ r }) {
   const dm = roundHE(r.diff.net);
   $('waterfall').innerHTML =
     html +
-    `<div class="wf total"><span class="k">월 실수령</span><span class="track"><i class="fill net" style="width:${Math.max(6, (Math.abs(dm) / max) * 100)}%"></i></span><span class="v ${cls(dm)}">${signed(dm)}${absFmt(dm)}원</span></div>` +
+    `<div class="wf total"><span class="k">월 실수령</span><span class="track"><i class="fill net" style="width:${Math.min(100, Math.max(6, (Math.abs(dm) / max) * 100))}%"></i></span><span class="v ${cls(dm)}">${signed(dm)}${absFmt(dm)}원</span></div>` +
     `<p class="note">막대는 <b>빠지는 돈</b>의 변화예요. 보험료가 늘어난 만큼(빨강) 실수령은 줄고, 세금이 줄어든 만큼(초록) 실수령이 늘어요.</p>`;
 }
 
