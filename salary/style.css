@@ -260,7 +260,6 @@ footer a:hover{color:var(--ink)}
   .d-col{display:none}
   .delta-m{display:block;font-size:10.5px;font-weight:600;margin-top:1px}
   th,td{padding:7px 5px}
-  th,td{padding:7px 7px}
   caption{font-size:12px;padding:7px 9px}
   .heroGrid b{font-size:15px}
 }
