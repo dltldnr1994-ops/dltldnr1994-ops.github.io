@@ -265,9 +265,7 @@ footer a:hover{color:var(--ink)}
 }
 @media(max-width:400px){
   .heroNum strong{font-size:32px}
-  .grid2{grid-template-columns:1fr 1fr}
   .inline{grid-template-columns:96px minmax(0,1fr)}
-  th,td{padding:8px 9px;font-size:12.5px}
   .wf{grid-template-columns:64px minmax(0,1fr) 84px}
 }
 @media(prefers-reduced-motion:reduce){
