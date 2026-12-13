@@ -126,11 +126,13 @@ function renderWaterfall({ r }) {
 /* ── 표 공통 ──────────────────────────────────────── */
 function row(label, v26, v27, opt = {}) {
   const d = v27 - v26;
+  const dTxt = Math.round(d) === 0 ? '0' : signed(d) + absFmt(d);
   const dv = opt.hideDiff
-    ? '<td class="zero">—</td>'
-    : `<td class="${cls(d)}">${Math.round(d) === 0 ? '0' : signed(d) + absFmt(d)}</td>`;
+    ? '<td class="d-col zero">—</td>'
+    : `<td class="d-col ${cls(d)}">${dTxt}</td>`;
+  const inline = opt.hideDiff || Math.round(d) === 0 ? '' : `<span class="delta-m ${cls(d)}">${dTxt}</span>`;
   const sum = opt.sum ? ' class="sum"' : '';
-  return `<tr${sum}><th scope="row">${label}</th><td>${won(v26)}</td><td>${won(v27)}</td>${dv}</tr>`;
+  return `<tr${sum}><th scope="row">${label}</th><td>${won(v26)}</td><td>${won(v27)}${inline}</td>${dv}</tr>`;
 }
 
 function renderAnnual({ r }) {

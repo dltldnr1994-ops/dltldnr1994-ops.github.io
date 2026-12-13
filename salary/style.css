@@ -169,6 +169,7 @@ tbody tr.sum td{font-weight:700;background:light-dark(#fbfcfe,var(--panel))}
 td.down,.down{color:var(--down)}
 td.up,.up{color:var(--up)}
 td.zero{color:var(--soft)}
+.delta-m{display:none}
 
 /* 태그·배지 */
 .tag{display:inline-block;padding:1px 7px;border-radius:6px;font-size:11.5px;font-weight:600;white-space:nowrap}
@@ -256,6 +257,8 @@ footer a:hover{color:var(--ink)}
 }
 @media(max-width:430px){
   table{font-size:12px}
+  .d-col{display:none}
+  .delta-m{display:block;font-size:11px;font-weight:600;margin-top:1px}
   th,td{padding:7px 7px}
   caption{font-size:12px;padding:7px 9px}
   .heroGrid b{font-size:15px}
