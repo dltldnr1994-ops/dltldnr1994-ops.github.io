@@ -1,0 +1,16 @@
+{
+  "name": "붕어빵 굽는 밤",
+  "short_name": "붕어빵",
+  "description": "알아서 굽고 파는 붕어빵 노점을 키우는 게임",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14203f",
+  "theme_color": "#10163a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

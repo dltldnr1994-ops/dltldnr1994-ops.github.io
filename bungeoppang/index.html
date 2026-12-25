@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko" data-web="free">
+<head>
+<meta charset="utf-8">
+<title>붕어빵 굽는 밤</title>
+<meta name="description" content="알아서 굽고 파는 붕어빵 노점을 키우는 게임. 설치 없이 바로 합니다.">
+<link rel="canonical" href="https://dltldnr1994-ops.github.io/bungeoppang/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="붕어빵 굽는 밤">
+<meta property="og:description" content="알아서 굽고 파는 붕어빵 노점을 키우는 게임. 설치 없이 바로 합니다.">
+<meta property="og:url" content="https://dltldnr1994-ops.github.io/bungeoppang/">
+<meta property="og:image" content="https://dltldnr1994-ops.github.io/bungeoppang/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10163a">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="safe"></div>
+
+  <main id="home" hidden>
+    <div class="head">
+      <div class="cash"><img src="img/coin.webp" width="40" height="40" alt="가진 돈"><p><b id="coin">0원</b><small id="ps"></small></p></div>
+      <button class="candy" id="candy" aria-label="별사탕 상점"><img src="img/candy.webp" width="28" height="28" alt=""><b>0</b><i>+</i></button>
+      <button class="ic" id="gear" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h9M19 6.500h1M4 12h1M11 12h9M4 17.500h11M20 17.500h0" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><circle cx="16" cy="6.500" r="2.600"/><circle cx="8" cy="12" r="2.600"/><circle cx="17" cy="17.500" r="2.600"/></svg></button>
+    </div>
+    <div id="way"><p><b id="where"></b><span id="next"></span></p><i><u></u></i></div>
+    <div class="side"><button data-m="quest"><img src="img/m_quest.webp" width="44" height="44" alt="">할 일</button></div>
+    <div class="side r"><button data-m="gift"><img src="img/m_gift.webp" width="44" height="44" alt="">출석</button><button data-m="air" hidden><img src="img/m_air.webp" width="44" height="44" alt="">방송</button></div>
+    <button id="stray" aria-label="길고양이 선물 받기" hidden></button>
+    <div id="rise" aria-hidden="true"></div>
+    <div class="quick"><button id="twice"><img src="img/m_two.webp" width="46" height="46" alt=""><span></span></button><button id="bake"><img src="img/m_bake.webp" width="50" height="50" alt=""><span>직접 굽기<small></small></span></button></div>
+    <section id="panel">
+      <ul id="rows"></ul>
+      <button id="best"><i></i><span></span></button>
+      <nav id="menu"><button data-t="shop" aria-pressed="true"><img src="img/m_cart.webp" width="44" height="44" alt="">가게</button><button data-t="crew"><img src="img/m_crew.webp" width="44" height="44" alt="">식구</button><button data-m="book"><img src="img/m_book.webp" width="44" height="44" alt="">단골</button><button data-m="deco"><img src="img/m_deco.webp" width="44" height="44" alt="">꾸미기</button><button data-m="store"><img src="img/m_store.webp" width="44" height="44" alt="">상점</button></nav>
+    </section>
+  </main>
+
+  <main id="play" hidden>
+    <div class="hud">
+      <button class="ic" id="pause" aria-label="잠깐 멈춤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15M17 4.500v15" stroke="currentColor" stroke-width="4.600" stroke-linecap="round"/></svg></button>
+      <div class="goal"><p><img src="img/coin.webp" width="22" height="22" alt=""><b id="earn">0원</b><span id="goal"></span></p><div class="rail"><i id="gbar"></i><s></s><s></s><s></s><s class="cr"></s></div></div>
+      <div id="clock" role="timer"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.900"/><circle id="ring" cx="18" cy="18" r="15.900" pathLength="100"/></svg><b id="sec">45</b></div>
+    </div>
+    <div id="heat"><img src="img/u_fever.webp" width="28" height="28" alt="피버"><div><i id="fbar"></i></div><b id="cmb" hidden></b></div>
+    <div id="glow"></div>
+    <button id="thief" aria-label="길고양이 쫓기" hidden><b>!</b></button>
+    <div id="pops" aria-hidden="true"></div>
+    <div id="meter"><div class="scale"><i class="ok"></i><i class="core"></i><i class="hot"></i><b></b></div><button id="tap">뒤집기</button></div>
+  </main>
+
+  <div id="tut" hidden><div id="hand"><svg viewBox="0 0 48 56" aria-hidden="true"><path d="M17 6a5 5 0 0110 0v17l1.500-.5a4 4 0 015 2.200 4 4 0 015.500 2.500c3 0 5 2 5 5v8c0 9-6 14-14 14-7 0-11-3-14-8L6.500 34.500a4.500 4.500 0 016.500-6l4 3.500z" fill="#fff" stroke="#43200f" stroke-width="3" stroke-linejoin="round"/></svg></div><div class="talk" role="status"><img src="img/w_boss.webp" width="78" height="78" alt=""><p></p></div></div>
+
+  <main id="live" hidden>
+    <div class="lhead"><span class="onair"><i></i>LIVE</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.500 5 2.700 9.500 1.500 12c1.200 2.500 5 7 10.500 7s9.300-4.500 10.500-7C21.300 9.500 17.500 5 12 5zm0 11.500a4.500 4.500 0 110-9 4.500 4.500 0 010 9z"/><circle cx="12" cy="12" r="2.300"/></svg><b id="eyes">0</b></span><span class="chip"><img src="img/coin.webp" width="22" height="22" alt="후원"><b id="dona">0원</b></span><button class="ic" id="lout" aria-label="방송 끄기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round"/></svg></button></div>
+    <div id="ask" hidden></div>
+    <p id="lhint">어디부터 먹을까요?</p>
+    <ol id="chat"></ol><div id="likes" aria-hidden="true"></div>
+    <div id="zones" class="sr"><button data-z="1">머리 먹기</button><button data-z="2">등 먹기</button><button data-z="3">배 먹기</button><button data-z="4">꼬리 먹기</button></div>
+  </main>
+
+  <div id="veil" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p id="toast" role="status"></p>
+
+  <div id="load"><img src="img/logo.webp" width="292" height="146" alt="붕어빵 굽는 밤"><div class="bake"><img src="img/fish0.webp" width="120" height="120" alt=""><img id="done" src="img/fish0.webp" width="120" height="120" alt=""></div><p id="pct" role="status">불 올리는 중</p></div>
+</div>
+<script>
+/* 오래된 브라우저는 아래 모듈을 아예 읽지 못하므로 따로 알린다 */
+function old() { var p = document.getElementById('pct'); if (p) p.innerHTML = window.androidBridge ? '3D 화면을 켜지 못했습니다.<br>플레이 스토어에서 크롬과<br>Android System WebView를<br>업데이트한 뒤 다시 켜 주세요.' : '3D 화면을 켜지 못했습니다.<br>크롬이나 사파리 최신 버전에서 열어 주세요.'; }
+setTimeout(function () { if (!window.up) old(); }, 8000);
+</script>
+<script src="ads.js"></script>
+<script>window.Ads = Ads;</script>
+<script type="module">
+window.up = 1;
+/* 받은 만큼 붕어빵이 익는다 */
+const $ = s => document.querySelector(s), IMG = 'coin candy logo wood fish0 fish1 fish2 fish3 fish4 fish5 fish6 fish7 odeng w_boss w_helper w_bear w_rabbit w_cat w_dog w_fox w_raccoon w_penguin w_hamster w_pig w_squirrel w_owl w_tiger w_stray w_panda u_fever g_alba g_stove m_cart m_crew m_air m_book m_quest m_gift m_deco m_store m_bake m_two dough'.split(' ');
+let got = 0, shown = 0; const total = 380 + 340 + 130 + 110 + IMG.length * 9, add = kb => got = Math.min(total, got + kb);
+const tick = () => { if (!$('#load')) return; shown += (got / total - shown) * .16; $('#done').style.clipPath = `inset(${100 - shown * 100}% 0 0 0)`; $('#pct').textContent = `불 올리는 중 ${Math.round(shown * 100)}%`; if (!fail) requestAnimationFrame(tick); }; let fail = false; tick();
+const pre = (h, kb) => { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = h; l.onload = l.onerror = () => add(kb); document.head.append(l); }; pre('lib/three.core.min.js', 380); pre('lib/three.module.min.js', 340);
+const pic = n => new Promise(ok => { const i = new Image(); i.onload = i.onerror = () => { add(9); ok(); }; i.src = `img/${n}.webp`; }), font = f => document.fonts.load(`20px "${f}"`, '붕어빵').catch(() => {}).then(() => add(36));
+try {
+  if (!document.createElement('canvas').getContext('webgl2')) throw Error('webgl');
+  const mod = import('./js/main.js').then(m => { add(130); return m; }), snd = import('./js/audio.js').then(m => m.snd.warm()).catch(() => {});
+  const [m] = await Promise.all([mod, ...IMG.map(pic), ...['Jua', 'Yeon Sung', 'Gowun Dodum'].map(font)]); got = total; await new Promise(r => setTimeout(r, 260)); await m.boot();
+} catch (e) { console.error(e); fail = true; old(); }
+</script>
+</body>
+</html>
