@@ -6,12 +6,12 @@ export const FILL = [
 /* ---------- 스스로 도는 가게 ---------- */
 /* 메뉴 한 줄. f: 속재료 번호(어묵은 -1), c: 첫 값, v: 한 단계가 1초에 버는 돈 */
 const line = (id, f, n, pic, c, v) => ({ id, f, n, pic, c, v });
-export const LINE = [line('red', 0, '팥 붕어빵', 'fish0', 4e4, 600), line('cream', 1, '슈크림 붕어빵', 'fish1', 4e5, 2e3), line('pot', -1, '어묵', 'odeng', 1e7, 1.5e4), line('sweet', 2, '고구마 붕어빵', 'fish2', 2.8e8, 1.25e5), line('choco', 3, '초코 붕어빵', 'fish3', 6e9, 1.12e6), line('pizza', 4, '피자 붕어빵', 'fish4', 2.35e10, 1.02e7), line('berry', 5, '딸기크림 붕어빵', 'fish5', 6e11, 9.7e7), line('matcha', 6, '말차 붕어빵', 'fish6', 1.5e13, 8.8e8), line('ice', 7, '아이스크림 붕어빵', 'fish7', 3.65e14, 8.1e9)];
+export const LINE = [line('red', 0, '팥 붕어빵', 'fish0', 6e4, 600), line('cream', 1, '슈크림 붕어빵', 'fish1', 1e6, 2e3), line('pot', -1, '어묵', 'odeng', 3e7, 1.5e4), line('sweet', 2, '고구마 붕어빵', 'fish2', 3e8, 1.25e5), line('choco', 3, '초코 붕어빵', 'fish3', 3e9, 1.12e6), line('pizza', 4, '피자 붕어빵', 'fish4', 2.35e10, 1.02e7), line('berry', 5, '딸기크림 붕어빵', 'fish5', 6e11, 9.7e7), line('matcha', 6, '말차 붕어빵', 'fish6', 1.5e13, 8.8e8), line('ice', 7, '아이스크림 붕어빵', 'fish7', 3.65e14, 8.1e9)];
 /* 메뉴가 이 단계가 될 때마다 그 메뉴 매출이 두 배 */
 export const STEP = [10, 25, 50, 75, 100, 125, 150, 175, 200];
 /* 설비. 동네마다 처음부터 다시 갖춘다. m: 모든 매출이 몇 배가 되는지 */
 const gear = (id, n, t, c, m = 1.5) => ({ id, n, t, c, m });
-export const GEAR = [gear('alba', '치즈냥 알바', '봉투를 대신 담아 줍니다', 6e4), gear('stove', '연탄난로', '추운 손님이 쉬어 갑니다', 1.2e6), gear('case', '온장고', '갓 구운 맛을 지켜 줍니다', 4e7), gear('pan', '큰 붕어빵 틀', '한 번에 더 많이 굽습니다', 1e9), gear('table', '파라솔 자리', '앉아서 먹고 갑니다', 2e10), gear('call', '고등어냥 알바', '전화 주문을 받습니다', 3e11), gear('bike', '배달 오토바이', '온 동네를 다닙니다', 4e12), gear('balloon', '붕어 풍선', '멀리서도 눈에 띕니다', 1e14)];
+export const GEAR = [gear('alba', '치즈냥 알바', '봉투를 대신 담아 줍니다', 6e4), gear('stove', '연탄난로', '추운 손님이 쉬어 갑니다', 3e6), gear('case', '온장고', '갓 구운 맛을 지켜 줍니다', 1e8), gear('pan', '큰 붕어빵 틀', '한 번에 더 많이 굽습니다', 6e8), gear('table', '파라솔 자리', '앉아서 먹고 갑니다', 6e9), gear('call', '고등어냥 알바', '전화 주문을 받습니다', 3e11), gear('bike', '배달 오토바이', '온 동네를 다닙니다', 4e12), gear('balloon', '붕어 풍선', '멀리서도 눈에 띕니다', 1e14)];
 /* 비법: 설비를 들일 때마다 셋 가운데 하나를 고른다. 이사하면 처음부터 다시 고른다. l:번호는 그 메뉴 하나만 밀어준다 */
 export const FOCUS = 1.7;
 export const KNACK = {
@@ -19,7 +19,7 @@ export const KNACK = {
   deal: { n: '재료 흥정', pic: 'dough', t: '메뉴 키우는 값 20% 깎기' }, hand: { n: '장인의 손', pic: 'm_bake', t: '직접 굽기 매출 1.6배' }, crowd: { n: '입소문', pic: 'u_fever', t: '북적이는 시간에 매출 두 배 더' }, night: { n: '밤샘 장사', pic: 'w_owl', t: '꺼 둔 동안 버는 돈 1.5배' } };
 
 /* 다음 동네로 이사하는 값 */
-export const MOVE = [4e11, 4e15, 1.2e18, 3e19, 8e19];
+export const MOVE = [5e10, 4e15, 1.2e18, 3e19, 8e19];
 /* 별사탕으로 키우는 도우미. 이사해도 함께 간다. v: 단계별 효과, open: 보이는 때 */
 export const STAFF = {
   boss: { n: '사장님 솜씨', pic: 'boss', t: '모든 매출', v: l => `+${l * 20}%`, c: 20, r: 1.25, max: 60 }, mgr: { n: '판다 점장', pic: 'panda', t: '추천대로 알아서 키워 줍니다', c: 150, r: 1, max: 1 }, owl: { n: '부엉이 경비', pic: 'owl', t: '꺼 두어도 버는 시간', v: l => `${4 + l}시간`, c: 30, r: 1.7, max: 8 },

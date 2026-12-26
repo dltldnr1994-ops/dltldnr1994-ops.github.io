@@ -69,7 +69,7 @@ panel.use({
 const cbox = $('#crowd'), cbar = $('#crowd u'); let run0 = 0;
 function crowd(on) {
   cbox.hidden = !on || mode !== 'home'; hud.classList.toggle('busy', on); if (!on) { if (run0 > 0 && mode === 'home') news('coin', '+' + won(rnd(run0)), '눌러서 더 번 돈', 'gold'); run0 = 0; return; }
-  run0 = 0; coach(''); if (mode !== 'home') return; snd.fx('fever', { vol: .8 }); buzz([20, 30, 40]); H.cheer('', 26); if (!soft) cbox.animate([{ transform: 'translateX(-50%) scale(.4)' }, { transform: 'translateX(-50%) scale(1.1)', offset: .6 }, { transform: 'translateX(-50%)' }], 360);
+  run0 = 0; coach(''); if (mode !== 'home') return; snd.fx('fever', { vol: .8 }); buzz([20, 30, 40]); H.cheer('', 26); if (!soft) cbox.animate([{ transform: 'scale(.4)' }, { transform: 'scale(1.05)', offset: .6 }, { transform: 'none' }], 360);
 }
 let nth = 0; function punch(x, y) {
   const v = shop.hit(); if (!v) return; run0 += v; nth++; const e = el('b', '', '+' + won(rnd(v))); e.style.left = Math.max(54, Math.min(fit.w - 54, x)) + 'px'; e.style.top = y - 16 + 'px'; up.append(e); e.animate([{ transform: 'translate(-50%,0) scale(.5)', opacity: 0 }, { transform: 'translate(-50%,-18px) scale(1.2)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-58px)', opacity: 0 }], { duration: 620, easing: 'ease-out' }).onfinish = () => e.remove(); H.cheer('', 3); snd.fx('sell', { rate: 1 + (nth % 12) * .05, vol: .5 }); buzz(6);
@@ -100,7 +100,7 @@ let veil = 0; function wipe(f, then) { if (wiping) return; wiping = true; const 
 const fish = () => LINE.flatMap((l, i) => S.lv[i] && l.f >= 0 ? [l.f] : []).slice(-4);
 function bake() {
   dough(); if (!still()) return; snd.fx('tap'); if (!knead()) return empty(); save(); if (S.tut < 3) { S.tut = 3; coach(''); } const l = Object.keys(EV), event = S.plays > 1 && Math.random() < .5 ? l[Math.floor(Math.random() * l.length)] : '';
-  const o = { menu: fish(), cells: S.gear > 3 ? 9 : 6, unit: income(S) * paySec(S.plays) / PAR * (1 + .25 * staff(S, 'rabbit')) * 1.6 ** knack(S, 'hand'), event, tut: S.tip.bake !== 1 }; wipe(() => { mode = 'play'; arm(); hud.hidden = true; extra = false; play.begin(counter(), o, close); size(fit.w, fit.h); snd.music('play', true); if (o.tut) rules(play.open); else play.open(); });
+  const o = { menu: fish(), cells: S.gear > 3 ? 9 : 6, unit: income(S) * paySec(S.plays) / PAR * (1 + .25 * staff(S, 'rabbit')) * 1.6 ** knack(S, 'hand'), event, tut: S.tip.bake !== 1, easy: S.plays < 3 || !S.stars }; wipe(() => { mode = 'play'; arm(); hud.hidden = true; extra = false; play.begin(counter(), o, close); size(fit.w, fit.h); snd.music('play', true); if (o.tut) rules(play.open); else play.open(); });
 }
 /* 처음 굽는 사람에게 규칙을 먼저 보여준다. 닫을 때까지 시간이 멈춘다 */
 function rules(go) {
@@ -184,7 +184,7 @@ function frame(now) {
 function counter() { if (!C) { C = new Counter(R, env); C.still = soft; if (soft) C.wx.m.visible = false; warm(); } return C; }
 function warm() { C.setPan(6); C.setMenu(FILL.slice(0, 2)); C.town(townOf(S.g)); C.theme(S.skin); C.size(fit.w, fit.h, 150, 150); C.pour(0, FILL[1], false); C.pour(1, FILL[0], true); C.seat(0, 'rabbit'); C.seat(1, 'bear'); C.seat(2, 'dog'); C.stock([5, 5]); C.flash(0, 3); const G = { fever: 1, m: [1, 1, 0, 0, 0, 0].map(st => ({ st, q: .5, ok: true })) }; for (let i = 0; i < 4; i++) C.step(.1, G, .1); C.draw(); C.clear(); C.fever = 0; }
 /* 처음 하는 사람은 바로 하나 살 수 있는 돈으로 시작한다 */
-const fresh = () => { if (!S.tut && !S.earned) S.coin = Math.max(S.coin, 5e4); };
+const fresh = () => { if (!S.tut && !S.earned) S.coin = Math.max(S.coin, 8e4); };
 function start0(d) {
   if (d?.S) put(d.S); else load(); fresh(); $('#load').classList.add('bye'); setTimeout(() => $('#load').remove(), 500);
   H.still = soft; if (soft) H.wx.m.visible = false; const a = shop.back(); if (a) owed = a; home(); requestAnimationFrame(frame); if (!purse.noAds()) window.Ads?.warm(); purse.start().then(l => { if (l.length) { if (mode === 'home' && !trimming) home(true); toast(`상품 ${l.length}개를 받았습니다`); } });

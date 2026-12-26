@@ -172,3 +172,12 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}img{display:bloc
 
 .finale .shot{display:block;width:min(74%,34vh);margin:2px auto 8px;transform:rotate(-1.6deg);box-shadow:0 6px 18px #0006}.finale .shot img{display:block;width:100%;height:auto}
 @media (max-height:700px){.finale .shot{width:min(54%,25vh);margin-bottom:4px}.finale h2{font-size:25px}.finale .gains div{padding-block:3px}.finale p{margin-block:6px;font-size:15px}}
+
+/* 3.4: 카드는 두 줄, 북적북적 띠는 간판을 가리지 않게 목표 줄 자리에 */
+.row1{min-height:59px}.row1 .up{display:flex;justify-content:space-between;align-items:center;gap:6px;height:21px;margin:3px 0 0;padding:0 8px;overflow:hidden;border-radius:10px;white-space:nowrap}.row1 .up::after{content:none}.row1 .up i{position:absolute;inset:0;height:auto;border-radius:10px}.row1 .up b,.row1 .up small{position:relative;flex:none;font-size:13px;line-height:20px;color:#43200f}.row1 .up small{color:#7a4a22}#panel:not(.tall) .desc{display:none}
+#crowd{left:12px;right:12px;top:calc(var(--st) + 65px);transform:none;min-width:0;display:flex;align-items:center;justify-content:center;gap:9px;height:35px;padding:0 12px 4px;overflow:hidden}#crowd b{font-size:20px;line-height:1}#crowd span{font-size:15px;line-height:1}#crowd i{position:absolute;left:0;right:0;bottom:0;width:auto;margin:0;height:5px;border-radius:0}#home:has(#crowd:not([hidden])) #way{visibility:hidden}
+@media (max-height:639px){.row1{min-height:56px}#crowd{top:calc(var(--st) + 55px);height:33px;padding:0 10px 4px}#crowd b{font-size:18px}#crowd span{font-size:14px}}
+/* 낮은 창(앱 안 브라우저, 가로 화면): 단추가 잘리거나 겹치지 않게 */
+@media (max-height:579px){.side{display:flex;flex-direction:row;gap:5px}.side button{margin:0}.side.r{flex-direction:row-reverse}.aired .shot{width:min(30%,14vh)}.finale .shot{width:min(40%,17vh)}.aired .box,.finale .box{zoom:.86}.aired .btn,.finale .btn{min-height:52px}}
+@media (max-height:519px){.aired .shot{display:none}.finale .shot{width:min(30%,14vh)}.finale .box{zoom:.78}.finale .btn{min-height:57px}}
+@media (max-height:479px){.bill .box{zoom:.8}.bill .btn{height:auto;min-height:56px!important}}

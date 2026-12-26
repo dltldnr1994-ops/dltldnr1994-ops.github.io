@@ -5,7 +5,7 @@ export const DAY = 45, RUSH = 10, NEED = 8, FEVER = 4; // 시간, 마감 손님�
 export const PAR = 33; // 보통 솜씨의 점수(test/sim.test.mjs가 확인한다)
 /* 보통 솜씨로 한 판 구우면 가게가 이만큼(초) 버는 돈을 번다. 처음에는 적게, 구울수록 10분치까지 */
 export const paySec = plays => Math.min(600, 90 + 45 * plays);
-export const EASY = [.05, .3, .7, 1.35], AIM = [.3, .6, .9, 1.35]; // EASY: 처음 한 번은 배우는 동안 별 하나가 켜진다. 별 셋과 왕관을 보통 솜씨에 견준 비율
+export const EASY = [.05, .3, .7, 1.35], AIM = [.2, .55, .9, 1.35]; // EASY: 처음 세 판, 그리고 별을 하나라도 딸 때까지. 별 셋과 왕관을 보통 솜씨에 견준 비율
 export const HALF = .13, CORE = .045; // 완벽과 딱 좋음의 너비. 익은 정도 1이 한가운데
 const RATE = [1, 1.12, .92, 1.06, .88, 1.18, .96, 1.26], T = { pour: .5, flip: .36, out: .4 }, RAW = .6; // 속마다 익는 빠르기가 다르다
 export const BURN = 1.62;
@@ -14,7 +14,7 @@ const VAL = [0, .5, 1, 1.25]; // 1 덜 익음/탐, 2 완벽, 3 딱 좋음
 export class Day {
   /* o: menu 속재료 번호들, cells 틀 칸 수, unit 한 판 값, event, tut 처음이면 true */
   constructor(o, R = Math.random) {
-    Object.assign(this, { event: '', tut: false, unit: 1, cells: 6 }, o); this.R = R; this.e = EV[this.event] || {}; this.aim = (this.tut ? EASY : AIM).map(x => x * PAR * this.unit); this.t = this.all = DAY; this.run = true; this.ev = []; this.st = 'gap'; this.w = .3; this.q = 0; this.n = 0; this.f = -1;
+    Object.assign(this, { event: '', tut: false, easy: false, unit: 1, cells: 6 }, o); this.R = R; this.e = EV[this.event] || {}; this.aim = (this.tut || this.easy ? EASY : AIM).map(x => x * PAR * this.unit); this.t = this.all = DAY; this.run = true; this.ev = []; this.st = 'gap'; this.w = .3; this.q = 0; this.n = 0; this.f = -1;
     this.earn = this.chain = this.best = this.perfect = this.batch = this.burnt = this.golds = this.fevers = this.fever = this.fg = this.caught = this.stole = 0; this.rush = false; this.th = 0; this.tha = this.tut ? -1 : 31 - R() * 9; this.bag = [];
   }
   say(t, o) { this.ev.push({ t, ...o }); }
