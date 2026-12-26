@@ -6,14 +6,20 @@ export const FILL = [
 /* ---------- 스스로 도는 가게 ---------- */
 /* 메뉴 한 줄. f: 속재료 번호(어묵은 -1), c: 첫 값, v: 한 단계가 1초에 버는 돈 */
 const line = (id, f, n, pic, c, v) => ({ id, f, n, pic, c, v });
-export const LINE = [line('red', 0, '팥 붕어빵', 'fish0', 3e3, 600), line('cream', 1, '슈크림 붕어빵', 'fish1', 6e4, 2e3), line('pot', -1, '어묵', 'odeng', 1.5e6, 1.5e4), line('sweet', 2, '고구마 붕어빵', 'fish2', 3.75e7, 1.25e5), line('choco', 3, '초코 붕어빵', 'fish3', 9.5e8, 1.12e6), line('pizza', 4, '피자 붕어빵', 'fish4', 2.35e10, 1.02e7), line('berry', 5, '딸기크림 붕어빵', 'fish5', 6e11, 9.7e7), line('matcha', 6, '말차 붕어빵', 'fish6', 1.5e13, 8.8e8), line('ice', 7, '아이스크림 붕어빵', 'fish7', 3.65e14, 8.1e9)];
+export const LINE = [line('red', 0, '팥 붕어빵', 'fish0', 4e4, 600), line('cream', 1, '슈크림 붕어빵', 'fish1', 4e5, 2e3), line('pot', -1, '어묵', 'odeng', 1e7, 1.5e4), line('sweet', 2, '고구마 붕어빵', 'fish2', 2.8e8, 1.25e5), line('choco', 3, '초코 붕어빵', 'fish3', 6e9, 1.12e6), line('pizza', 4, '피자 붕어빵', 'fish4', 2.35e10, 1.02e7), line('berry', 5, '딸기크림 붕어빵', 'fish5', 6e11, 9.7e7), line('matcha', 6, '말차 붕어빵', 'fish6', 1.5e13, 8.8e8), line('ice', 7, '아이스크림 붕어빵', 'fish7', 3.65e14, 8.1e9)];
 /* 메뉴가 이 단계가 될 때마다 그 메뉴 매출이 두 배 */
 export const STEP = [10, 25, 50, 75, 100, 125, 150, 175, 200];
 /* 설비. 동네마다 처음부터 다시 갖춘다. m: 모든 매출이 몇 배가 되는지 */
 const gear = (id, n, t, c, m = 1.5) => ({ id, n, t, c, m });
-export const GEAR = [gear('alba', '치즈냥 알바', '봉투를 대신 담아 줍니다', 2e4), gear('stove', '연탄난로', '추운 손님이 쉬어 갑니다', 4e5), gear('case', '온장고', '갓 구운 맛을 지켜 줍니다', 1e7), gear('pan', '큰 붕어빵 틀', '한 번에 더 많이 굽습니다', 2.5e8), gear('table', '파라솔 자리', '앉아서 먹고 갑니다', 6e9), gear('call', '고등어냥 알바', '전화 주문을 받습니다', 1.5e11), gear('bike', '배달 오토바이', '온 동네를 다닙니다', 4e12), gear('balloon', '붕어 풍선', '멀리서도 눈에 띕니다', 1e14)];
+export const GEAR = [gear('alba', '치즈냥 알바', '봉투를 대신 담아 줍니다', 6e4), gear('stove', '연탄난로', '추운 손님이 쉬어 갑니다', 1.2e6), gear('case', '온장고', '갓 구운 맛을 지켜 줍니다', 4e7), gear('pan', '큰 붕어빵 틀', '한 번에 더 많이 굽습니다', 1e9), gear('table', '파라솔 자리', '앉아서 먹고 갑니다', 2e10), gear('call', '고등어냥 알바', '전화 주문을 받습니다', 3e11), gear('bike', '배달 오토바이', '온 동네를 다닙니다', 4e12), gear('balloon', '붕어 풍선', '멀리서도 눈에 띕니다', 1e14)];
+/* 비법: 설비를 들일 때마다 셋 가운데 하나를 고른다. 이사하면 처음부터 다시 고른다. l:번호는 그 메뉴 하나만 밀어준다 */
+export const FOCUS = 1.7;
+export const KNACK = {
+  all: { n: '손님 끄는 인사', pic: 'w_boss', t: '모든 매출 1.3배', z: '이사할 때까지 그대로입니다' }, wide: { n: '골고루 한 봉지', pic: 'm_cart', t: '파는 메뉴 하나마다 모든 매출 +10%', z: '메뉴가 늘수록 커집니다' }, pals: { n: '단골 장부', pic: 'm_book', t: '만난 단골 한 명마다 모든 매출 +4%', z: '새 단골이 올수록 커집니다' },
+  deal: { n: '재료 흥정', pic: 'dough', t: '메뉴 키우는 값 20% 깎기' }, hand: { n: '장인의 손', pic: 'm_bake', t: '직접 굽기 매출 1.6배' }, crowd: { n: '입소문', pic: 'u_fever', t: '북적이는 시간에 매출 두 배 더' }, night: { n: '밤샘 장사', pic: 'w_owl', t: '꺼 둔 동안 버는 돈 1.5배' } };
+
 /* 다음 동네로 이사하는 값 */
-export const MOVE = [2.5e11, 1.5e14, 6e15, 1.5e17, 2.5e18];
+export const MOVE = [4e11, 1.5e14, 6e15, 1.5e17, 2.5e18];
 /* 별사탕으로 키우는 도우미. 이사해도 함께 간다. v: 단계별 효과, open: 보이는 때 */
 export const STAFF = {
   boss: { n: '사장님 솜씨', pic: 'boss', t: '모든 매출', v: l => `+${l * 20}%`, c: 20, r: 1.25, max: 60 }, mgr: { n: '판다 점장', pic: 'panda', t: '추천대로 알아서 키워 줍니다', c: 150, r: 1, max: 1 }, owl: { n: '부엉이 경비', pic: 'owl', t: '꺼 두어도 버는 시간', v: l => `${4 + l}시간`, c: 30, r: 1.7, max: 8 },
@@ -28,7 +34,7 @@ export const townName = g => TOWN[townOf(g)].n + (g < TOWN.length ? '' : ` ${Mat
 /* 그날의 사건. sp: 익는 속도, pr: 값, combo: 연속 보너스, fev: 피버 차는 속도 */
 export const EV = {
   snow: { n: '함박눈', t: '값을 20% 더 받습니다.', pr: 1.2 }, dark: { n: '정전', t: '노점 불빛만 남았습니다. 값을 30% 더 받습니다.', dim: .22, pr: 1.3 }, tv: { n: '방송 촬영', t: '연속 보너스가 두 배입니다.', combo: 2 }, wind: { n: '바람 센 날', t: '불이 세져서 빨리 익습니다.', sp: 1.25 }, fest: { n: '축제', t: '피버가 두 배 빨리 찹니다.', fev: 2 } };
-export const THEME = { red: { n: '빨간 천막', c: 0 }, navy: { n: '남색 천막', c: 50 }, mint: { n: '민트 천막', c: 90 }, pink: { n: '벚꽃 천막', c: 130 }, xmas: { n: '성탄 천막', c: 180 }, gold: { n: '황금 천막', c: 300 }, moon: { n: '달밤 천막', set: 'moon' } };
+export const THEME = { red: { n: '빨간 천막', c: 0 }, navy: { n: '남색 천막', c: 40 }, mint: { n: '민트 천막', c: 90 }, pink: { n: '벚꽃 천막', c: 130 }, xmas: { n: '성탄 천막', c: 180 }, gold: { n: '황금 천막', c: 300 }, moon: { n: '달밤 천막', set: 'moon' } };
 
 /* like 좋아하는 속, at 처음 오는 때 [이사한 횟수, 파는 메뉴 수], pitch 목소리 높낮이 */
 export const WHO = {
@@ -52,9 +58,9 @@ export const TALE = [10, 20, 40]; // 이야기마다 받는 별사탕
 export const TAB = { tent: '천막', sign: '간판', light: '불빛', yard: '마당', roof: '지붕', wear: '차림' };
 export const DECO = {
   neon: { tab: 'sign', s: 'sign', n: '네온 간판', t: '골목 끝에서도 보입니다', c: 40 }, led: { tab: 'sign', s: 'sign', n: '전광판', t: '글자가 옆으로 흐릅니다', c: 90 }, fish: { tab: 'sign', s: 'sign', n: '붕어 간판', t: '멀리서 봐도 붕어빵 집입니다', c: 170 }, plaque: { tab: 'sign', s: 'sign', n: '명물 현판', t: '동네가 인정한 집에만 걸립니다', fan: 6000 },
-  paper: { tab: 'light', s: 'light', n: '한지등', t: '은은하게 비칩니다', c: 30 }, star: { tab: 'light', s: 'light', n: '별 전구', t: '하나씩 깜빡입니다', c: 60 }, cheong: { tab: 'light', s: 'light', n: '청사초롱', t: '잔칫날 같습니다', c: 110 }, moon: { tab: 'light', s: 'light', n: '초승달 등', t: '달토끼가 걸어 두고 갔습니다', set: 'moon' }, fishy: { tab: 'light', s: 'light', n: '붕어등', t: '불 켜진 붕어 떼입니다', fan: 700 },
-  board: { tab: 'yard', s: 'left', n: '입간판', t: '오늘 메뉴를 적어 둡니다', c: 25 }, duck: { tab: 'yard', s: 'left', n: '눈오리 가족', t: '엄마 오리를 따라 걷습니다', c: 90 }, post: { tab: 'yard', s: 'right', n: '빨간 우체통', t: '단골 편지가 들어옵니다', c: 50 }, tree: { tab: 'yard', s: 'right', n: '꼬마 트리', t: '화분에 심은 트리입니다', c: 140 },
-  snow: { tab: 'roof', s: 'snow', n: '지붕 위 눈', t: '밤새 소복이 쌓였습니다', c: 30 }, vane: { tab: 'roof', s: 'vane', n: '붕어 풍향계', t: '바람 부는 쪽을 봅니다', c: 70 }, nap: { tab: 'roof', s: 'nap', n: '낮잠 고양이', t: '따뜻한 지붕을 제일 좋아합니다', c: 130 },
+  paper: { tab: 'light', s: 'light', n: '한지등', t: '은은하게 비칩니다', c: 20 }, star: { tab: 'light', s: 'light', n: '별 전구', t: '하나씩 깜빡입니다', c: 60 }, cheong: { tab: 'light', s: 'light', n: '청사초롱', t: '잔칫날 같습니다', c: 110 }, moon: { tab: 'light', s: 'light', n: '초승달 등', t: '달토끼가 걸어 두고 갔습니다', set: 'moon' }, fishy: { tab: 'light', s: 'light', n: '붕어등', t: '불 켜진 붕어 떼입니다', fan: 700 },
+  board: { tab: 'yard', s: 'left', n: '입간판', t: '오늘 메뉴를 적어 둡니다', c: 15 }, duck: { tab: 'yard', s: 'left', n: '눈오리 가족', t: '엄마 오리를 따라 걷습니다', c: 90 }, post: { tab: 'yard', s: 'right', n: '빨간 우체통', t: '단골 편지가 들어옵니다', c: 50 }, tree: { tab: 'yard', s: 'right', n: '꼬마 트리', t: '화분에 심은 트리입니다', c: 140 },
+  snow: { tab: 'roof', s: 'snow', n: '지붕 위 눈', t: '밤새 소복이 쌓였습니다', c: 25 }, vane: { tab: 'roof', s: 'vane', n: '붕어 풍향계', t: '바람 부는 쪽을 봅니다', c: 70 }, nap: { tab: 'roof', s: 'nap', n: '낮잠 고양이', t: '따뜻한 지붕을 제일 좋아합니다', c: 130 },
   chef: { tab: 'wear', s: 'hat', n: '요리사 모자', t: '반죽 앞에서는 진지합니다', c: 30 }, straw: { tab: 'wear', s: 'hat', n: '밀짚모자', t: '여름 장사에 어울립니다', c: 60 }, santa: { tab: 'wear', s: 'hat', n: '산타 모자', t: '선물 대신 붕어빵을 줍니다', c: 100 }, bunny: { tab: 'wear', s: 'hat', n: '토끼 귀', t: '달나라에서 온 유행입니다', set: 'moon' }, crown: { tab: 'wear', s: 'hat', n: '왕관', t: '붕어빵 임금님입니다', fan: 20000 }, scarf: { tab: 'wear', s: 'neck', n: '할머니의 목도리', t: '끝자락에 작은 붕어가 있습니다', love: 'rabbit' } };
 /* 하나를 걸거나 뺀 목록. 같은 자리에 있던 것은 비켜 준다 */
 export const dress = (on, id) => on.includes(id) ? on.filter(x => x !== id) : [...on.filter(x => DECO[x].s !== DECO[id].s), id];
@@ -63,7 +69,7 @@ export const dress = (on, id) => on.includes(id) ? on.filter(x => x !== id) : [.
 export const QUEST = [
   { k: 'grow', n: v => `메뉴 ${v}단계 올리기`, v: [30, 60, 90] }, { k: 'guest', n: v => `손님 ${v}명 맞기`, v: [60, 100, 150] }, { k: 'play', n: v => `직접 굽기 ${v}번 하기`, v: [1, 2, 3] }, { k: 'perfect', n: v => `한 판 완벽하게 ${v}번 굽기`, v: [6, 12, 18] },
   { k: 'ask', ok: S => S.plays > 1, n: v => `방송 요청 ${v}번 들어주기`, v: [4, 6, 8] }, { k: 'stars', ok: S => S.plays > 1, n: v => `별 ${v}개 받기`, v: [2, 4, 6] }];
-export const REWARD = { quest: 8, all: 16, move: 30, star3: 10, ad: 5, daily: [10, 10, 15, 15, 20, 20, 50], fan: [10, 15, 20, 30, 40, 60, 80, 120, 200] }; // 별사탕
+export const REWARD = { quest: 8, all: 16, move: 30, star3: 10, star1: 20, ad: 5, daily: [10, 10, 15, 15, 20, 20, 50], fan: [10, 15, 20, 30, 40, 60, 80, 120, 200] }; // 별사탕
 export const TIME = { cat: [210, 90], gift: 120, five: 5, twice: 30 * 6e4, cap: 4 * 36e5, skip: [[2, 30], [8, 100]] }; // 길고양이가 오는 간격(초), 선물(초), 광고를 보면 몇 배, 두 배 시간, 쌓이는 한도, 시간 건너뛰기 [시간, 별사탕]
 /* get: 지금까지 한 것, v: 목표, c: 받는 별사탕 */
 export const ACH = [

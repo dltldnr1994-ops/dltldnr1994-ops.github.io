@@ -19,6 +19,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10163a">
 <link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="lib/three.core.min.js"><link rel="modulepreload" href="lib/three.module.min.js"><link rel="modulepreload" href="js/air.js"><link rel="modulepreload" href="js/animals.js"><link rel="modulepreload" href="js/audio.js"><link rel="modulepreload" href="js/bite.js"><link rel="modulepreload" href="js/counter.js"><link rel="modulepreload" href="js/cues.js"><link rel="modulepreload" href="js/data.js"><link rel="modulepreload" href="js/deco.js"><link rel="modulepreload" href="js/dress.js"><link rel="modulepreload" href="js/fish.js"><link rel="modulepreload" href="js/fx.js"><link rel="modulepreload" href="js/gfx.js"><link rel="modulepreload" href="js/home.js"><link rel="modulepreload" href="js/idle.js"><link rel="modulepreload" href="js/live.js"><link rel="modulepreload" href="js/main.js"><link rel="modulepreload" href="js/panel.js"><link rel="modulepreload" href="js/pay.js"><link rel="modulepreload" href="js/play.js"><link rel="modulepreload" href="js/save.js"><link rel="modulepreload" href="js/shop.js"><link rel="modulepreload" href="js/sim.js"><link rel="modulepreload" href="js/stage.js"><link rel="modulepreload" href="js/store.js"><link rel="modulepreload" href="js/town.js"><link rel="modulepreload" href="js/ui.js"><link rel="modulepreload" href="js/wins.js">
+<link rel="preload" as="font" type="font/woff2" href="fonts/Jua-Regular.woff2" crossorigin>
 </head>
 <body>
 <div id="app">
@@ -36,8 +38,10 @@
     <div class="side r"><button data-m="gift"><img src="img/m_gift.webp" width="44" height="44" alt="">출석</button><button data-m="air" hidden><img src="img/m_air.webp" width="44" height="44" alt="">방송</button></div>
     <button id="stray" aria-label="길고양이 선물 받기" hidden></button>
     <div id="rise" aria-hidden="true"></div>
+    <div id="crowd" hidden><b>북적북적!</b><span>노점을 마구 누르세요</span><i><u></u></i></div>
     <div class="quick"><button id="twice"><img src="img/m_two.webp" width="46" height="46" alt=""><span></span></button><button id="bake"><img src="img/m_bake.webp" width="50" height="50" alt=""><span>직접 굽기<small></small></span></button></div>
     <section id="panel">
+      <button id="grip" aria-label="목록 펼치기" aria-expanded="false"><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M4 11l8-7 8 7" fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span>펼치기</span></button>
       <ul id="rows"></ul>
       <button id="best"><i></i><span></span></button>
       <nav id="menu"><button data-t="shop" aria-pressed="true"><img src="img/m_cart.webp" width="44" height="44" alt="">가게</button><button data-t="crew"><img src="img/m_crew.webp" width="44" height="44" alt="">식구</button><button data-m="book"><img src="img/m_book.webp" width="44" height="44" alt="">단골</button><button data-m="deco"><img src="img/m_deco.webp" width="44" height="44" alt="">꾸미기</button><button data-m="store"><img src="img/m_store.webp" width="44" height="44" alt="">상점</button></nav>
@@ -82,15 +86,15 @@ setTimeout(function () { if (!window.up) old(); }, 8000);
 <script type="module">
 window.up = 1;
 /* 받은 만큼 붕어빵이 익는다 */
-const $ = s => document.querySelector(s), IMG = 'coin candy logo wood fish0 fish1 fish2 fish3 fish4 fish5 fish6 fish7 odeng w_boss w_helper w_bear w_rabbit w_cat w_dog w_fox w_raccoon w_penguin w_hamster w_pig w_squirrel w_owl w_tiger w_stray w_panda u_fever g_alba g_stove m_cart m_crew m_air m_book m_quest m_gift m_deco m_store m_bake m_two dough'.split(' ');
+const $ = s => document.querySelector(s), IMG = 'coin candy logo wood fish0 fish1 w_boss w_bear w_rabbit w_cat g_alba m_cart m_crew m_book m_quest m_gift m_deco m_store m_bake m_two'.split(' ');
 let got = 0, shown = 0; const total = 380 + 340 + 130 + 110 + IMG.length * 9, add = kb => got = Math.min(total, got + kb);
 const tick = () => { if (!$('#load')) return; shown += (got / total - shown) * .16; $('#done').style.clipPath = `inset(${100 - shown * 100}% 0 0 0)`; $('#pct').textContent = `불 올리는 중 ${Math.round(shown * 100)}%`; if (!fail) requestAnimationFrame(tick); }; let fail = false; tick();
 const pre = (h, kb) => { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = h; l.onload = l.onerror = () => add(kb); document.head.append(l); }; pre('lib/three.core.min.js', 380); pre('lib/three.module.min.js', 340);
 const pic = n => new Promise(ok => { const i = new Image(); i.onload = i.onerror = () => { add(9); ok(); }; i.src = `img/${n}.webp`; }), font = f => document.fonts.load(`20px "${f}"`, '붕어빵').catch(() => {}).then(() => add(36));
 try {
   if (!document.createElement('canvas').getContext('webgl2')) throw Error('webgl');
-  const mod = import('./js/main.js').then(m => { add(130); return m; }), snd = import('./js/audio.js').then(m => m.snd.warm()).catch(() => {});
-  const [m] = await Promise.all([mod, ...IMG.map(pic), ...['Jua', 'Yeon Sung', 'Gowun Dodum'].map(font)]); got = total; await new Promise(r => setTimeout(r, 260)); await m.boot();
+  const mod = import('./js/main.js').then(m => { add(130); return m; }), late = new Promise(ok => setTimeout(ok, 2500)); // 글꼴은 오래 걸리면 기다리지 않는다
+  const art = Promise.all(IMG.map(pic)), type = Promise.all(['Jua', 'Yeon Sung', 'Gowun Dodum'].map(font)), m = await mod; await Promise.race([Promise.all([art, type]), late]); got = total; await new Promise(r => setTimeout(r, 60)); await m.boot();
 } catch (e) { console.error(e); fail = true; old(); }
 </script>
 </body>

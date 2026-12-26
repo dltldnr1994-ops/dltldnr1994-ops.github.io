@@ -75,7 +75,7 @@ function teach(k, t, x, y) { hint = k; const e = $('#tut'), h = $('#hand'); e.hi
 function unhint() { hint = ''; $('#tut').hidden = true; }
 /* 첫 두 판은 천천히 익고, 첫 판은 딱 익었을 때 멈춰서 기다린다 */
 function tutor() {
-  if (!G.tut || !G.run) return; if (G.n > 2) { G.tut = false; G.tha = 31 - Math.random() * 9; unhint(); S.tip.bake = 1; save(); banner('잘했습니다', `이제 ${DAY}초 동안 구워 봅시다`); wait = 1.5; return; }
+  if (!G.tut || !G.run) return; if (G.n > 2) { G.tut = false; root.classList.remove('tut'); G.tha = 31 - Math.random() * 9; unhint(); S.tip.bake = 1; save(); banner('잘했습니다', `이제부터 ${DAY}초 동안 굽습니다`, '', 2200); wait = 2; return; }
   const k = G.n + G.st + (G.ok && G.q >= 1 ? 'ok' : ''); if (cache.tu === k) return; const r = P.tap.getBoundingClientRect(), o = root.getBoundingClientRect(), x = r.left - o.left + r.width * .62, y = r.top - o.top + r.height * .35; cache.tu = k;
   if (G.n === 1 && G.st === 'A') G.ok && G.q >= 1 ? teach('now', '지금! 화면을 한 번 누르면 모두 뒤집힙니다.', x, y) : teach('see', '반죽은 알아서 붓습니다. 바늘이 초록 칸에 올 때까지 기다리세요.'); else if (G.n === 1 && G.st === 'B') G.ok && G.q >= 1 ? teach('now', '한 번 더 누르면 모두 꺼냅니다.', x, y) : teach('see', '뒷면도 똑같이 기다립니다.'); else if (G.n === 2 && G.st === 'A') teach('see', '이번엔 멈추지 않습니다. 초록 칸에 오면 바로 누르세요.');
 }
@@ -85,10 +85,10 @@ export function place() { if (!G) return; const f = fit(); HUD.e.textContent = f
 /* o: menu 속재료 번호, cells 틀 칸 수, unit 한 판 값, event, tut */
 export function begin(counter, o, done) {
   C = counter; over = done; cache = {}; hint = ''; low = false; shown = 0; seats = ['', '', '']; tray = Object.fromEntries(o.menu.map(f => [f, 0])); C.clear(); G = new Day(o);
-  C.town(townOf(S.g)); C.theme(S.skin); C.lights(S.on.find(k => DECO[k].s === 'light')); C.dim = EV[G.event]?.dim ?? 1; C.setPan(G.cells); C.setMenu(o.menu.map(i => FILL[i])); C.stock(tray); root.hidden = false; root.classList.toggle('dark', !!EV[G.event]?.dim); root.classList.remove('fev', 'rush');
-  HUD.e.textContent = '0원'; HUD.bar.style.transform = 'scaleX(0)'; root.querySelectorAll('.goal s').forEach((s, i) => { s.classList.remove('on'); s.style.left = (i + 1) * 25 + '%'; }); P.t.hidden = P.c.hidden = true; HUD.clock.classList.remove('low'); $('#tut').hidden = true; P.x.innerHTML = ''; wait = G.tut ? .5 : 1.5;
+  C.town(townOf(S.g)); C.theme(S.skin); C.lights(S.on.find(k => DECO[k].s === 'light')); C.dim = EV[G.event]?.dim ?? 1; C.setPan(G.cells); C.setMenu(o.menu.map(i => FILL[i])); C.stock(tray); root.hidden = false; root.classList.toggle('tut', !!G.tut); root.classList.toggle('dark', !!EV[G.event]?.dim); root.classList.remove('fev', 'rush');
+  HUD.e.textContent = '0원'; HUD.bar.style.transform = 'scaleX(0)'; root.querySelectorAll('.goal s').forEach((s, i) => { s.classList.remove('on'); s.style.left = (i + 1) * 25 + '%'; }); P.t.hidden = P.c.hidden = true; HUD.clock.classList.remove('low'); $('#tut').hidden = true; P.x.innerHTML = ''; wait = 99;
 }
-export function open() { place(); [0, 1, 2].forEach(i => later(120 + i * 220, () => call(i))); if (!G.tut) banner('직접 굽기', G.event ? `${EV[G.event].n}. ${EV[G.event].t}` : TOWN[townOf(S.g)].n, '', G.event ? 2000 : 1500); }
+export function open() { if (!G) return; wait = G.tut ? .5 : 1.5; place(); [0, 1, 2].forEach(i => later(120 + i * 220, () => call(i))); if (!G.tut) banner('직접 굽기', G.event ? `${EV[G.event].n}. ${EV[G.event].t}` : TOWN[townOf(S.g)].n, '', G.event ? 2000 : 1500); }
 export function more(sec) { root.classList.remove('rush'); G.more(sec); low = false; HUD.clock.classList.remove('low'); snd.music('play', true); [0, 1, 2].forEach(i => seats[i] || call(i)); banner('조금만 더!', `${sec}초 더 굽습니다`); }
 function finish() { banner('다 팔았습니다', '', '', 1400); snd.hurry(false); later(1450, () => over(G)); }
 /* 중간에 마친다 */
@@ -100,7 +100,7 @@ export function step(dt, stop) {
   const s = G.st, st = s === 'pour' || s === 'A' ? 1 : s === 'flip' || s === 'B' ? 2 : 0, q = G.cook ? G.q : 0, ok = G.ok && G.fever <= 0, m = Array.from({ length: G.cells }, () => ({ st, q, ok })); C.step(stop ? 0 : dt, { th: G.th, heat: Math.min(1, G.chain / 14), fever: G.fever, m }, HALF); if (!stop) set('hot', G.cook ? 1 : 0, h => snd.sizzle(h * .6));
   /* 굽기 눈금 */
   P.n.style.left = Math.min(1, q / BURN) * 100 + '%'; set('mt', G.fever > 0 ? 'auto' : !G.cook ? 'rest' : ok ? 'go' : q > 1 ? 'late' : 'cook', v => P.m.dataset.k = v); set('tl', G.fever > 0 ? '피버!' : s === 'A' || s === 'pour' ? '뒤집기' : s === 'flip' || s === 'B' ? '꺼내기' : '', v => { if (v) P.tap.textContent = v; });
-  const t = G.tut ? DAY : Math.max(0, G.t); set('sec', Math.ceil(t), x => HUD.t.textContent = x); HUD.ring.style.strokeDashoffset = 100 - Math.min(1, t / DAY) * 100; if (t <= RUSH && !low && G.run && !G.tut) { low = true; HUD.clock.classList.add('low'); snd.hurry(true); }
+  const t = G.tut ? DAY : Math.max(0, G.t); set('sec', G.tut ? '연습' : Math.ceil(t), x => HUD.t.textContent = x); HUD.ring.style.strokeDashoffset = 100 - Math.min(1, t / DAY) * 100; if (t <= RUSH && !low && G.run && !G.tut) { low = true; HUD.clock.classList.add('low'); snd.hurry(true); }
   HUD.f.style.transform = `scaleX(${G.fever > 0 ? G.fever / FEVER : G.fg / NEED})`;
 }
 

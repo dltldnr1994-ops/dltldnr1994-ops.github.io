@@ -7,7 +7,7 @@ import { $, img, I, sheet, sugar, toast, josa } from './ui.js';
 
 /* H: 노점 장면, look(천막, 꾸미기): 장면에 입히기, o.poor: 별사탕이 모자랄 때, o.store: 상점 열기, done: 닫은 뒤 */
 export function dress(H, look, done, o) {
-  let tab = 'tent', cur = ''; const ids = k => k === 'tent' ? Object.keys(THEME) : Object.keys(DECO).filter(x => DECO[x].tab === k), has = id => tab === 'tent' ? S.skins.includes(id) : S.decos.includes(id), on = id => tab === 'tent' ? S.skin === id : S.on.includes(id);
+  const can = l => l.some(([, d]) => d.c && d.c <= S.candy); let tab = can(Object.entries(THEME).filter(([k]) => !S.skins.includes(k))) ? 'tent' : Object.keys(TAB).find(t => t !== 'tent' && can(Object.entries(DECO).filter(([k, d]) => d.tab === t && !S.decos.includes(k)))) || 'tent', cur = ''; const ids = k => k === 'tent' ? Object.keys(THEME) : Object.keys(DECO).filter(x => DECO[x].tab === k), has = id => tab === 'tent' ? S.skins.includes(id) : S.decos.includes(id), on = id => tab === 'tent' ? S.skin === id : S.on.includes(id);
   const pic = id => tab === 'tent' ? (id === 'red' ? 'm_cart' : 't_' + id) : 'd_' + id, free = id => tab !== 'tent' && !has(id) && earned(id), of = id => (tab === 'tent' ? THEME : DECO)[id], set = id => !!of(id).set && !has(id), lock = id => tab !== 'tent' && !DECO[id].c && !has(id) && !earned(id) && !set(id);
   const note = id => { const d = of(id); return on(id) ? '쓰는 중' : has(id) ? '있음' : free(id) ? '받기' : set(id) ? '상점 세트' : d.fan ? `구독자 ${d.fan.toLocaleString('ko-KR')}` : d.love ? '단골 선물' : `<i class="sg">${img('candy', 18)}${d.c}</i>`; };
   const show = () => { const id = cur; look(tab === 'tent' && id ? id : S.skin, tab !== 'tent' && id && !S.on.includes(id) && !has(id) ? put(S.on, id) : S.on); };

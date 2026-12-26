@@ -4,8 +4,8 @@ import { Counter } from './counter.js';
 import { Home } from './home.js';
 import { Live } from './live.js';
 import { LINE, FILL, WHO, TOWN, EV, DECO, THEME, STAFF, REWARD, TIME, won, rnd, townOf, townName } from './data.js';
-import { PAY, PAR } from './sim.js';
-import { STARDOM, income, staff, move, lines, passOn } from './idle.js';
+import { paySec, PAR } from './sim.js';
+import { STARDOM, income, staff, move, lines, passOn, knack, knackOf, offer, due, learn } from './idle.js';
 import { S, load, put, save, bump, daily, moved, today, dough, knead, left, used, most } from './save.js';
 import * as shop from './shop.js';
 import * as purse from './pay.js';
@@ -24,13 +24,13 @@ const inset = () => { const s = getComputedStyle($('#safe')); return [parseFloat
 /* ---------- 크기 ---------- */
 let trimming = false; const airh = h => Math.min(250, h * .3);
 function size(w, h) {
-  const [a, b] = inset(); if (H && trimming) H.size(w, h, a + 14, ($('.dress .box')?.offsetHeight || 330) + 6); else if (H && !hud.hidden) { const p = $('#panel').offsetHeight; app.style.setProperty('--ph', p + 'px'); H.size(w, h, a + (h < 640 ? 84 : 100), p + (h < 640 ? 20 : 34)); }
+  const [a, b] = inset(); if (H && trimming) H.size(w, h, a + 14, ($('.dress .box')?.offsetHeight || 330) + 6); else if (H && !hud.hidden && !panel.isTall()) { const p = $('#panel').offsetHeight; app.style.setProperty('--ph', p + 'px'); H.size(w, h, a + (h < 640 ? 84 : 100), p + (h < 640 ? 20 : 34)); }
   if (C?.pan) { C.size(w, h, a + (h < 640 ? 116 : 150), b + (h < 640 ? 118 : 150)); play.place(); } L?.size(w, h, a + 66, b + airh(h));
 }
 
 /* ---------- 가게 화면 ---------- */
 const stage = (th = S.skin, on = S.on) => { H.build(th, S.gear, { pot: S.lv[2] > 0, mgr: staff(S, 'mgr') > 0 }); H.dress(th, on); };
-function home(quiet) { mode = 'home'; play.quit(); air.quit(); snd.quiet(false); hud.hidden = false; H.shut = false; H.town(townOf(S.g)); stage(); H.focus(); panel.reset(); panel.draw(); size(fit.w, fit.h); shop.pay(); snd.music('home'); if (!quiet) greet(); }
+function home(quiet) { mode = 'home'; panel.tall(false); hud.classList.toggle('new', S.tut < 2); play.quit(); air.quit(); snd.quiet(false); hud.hidden = false; H.shut = false; H.town(townOf(S.g)); stage(); H.focus(); panel.reset(); panel.draw(); size(fit.w, fit.h); shop.pay(); snd.music('home'); if (!quiet) greet(); }
 const home1 = () => home(true), still = () => mode === 'home' && !busy() && !wiping && !inAd() && !trimming;
 /* 오랜만에 온 사람에게 차례로: 새 판 안내, 비운 사이 번 돈, 단골 패스, 출석 */
 function greet() {
@@ -54,13 +54,31 @@ shop.hear({
     if (mode !== 'home') return; panel.after({ k: 'line', i, fresh: !from }, step); if (!from) { stage(); snd.fx('win', { vol: .7 }); buzz(25); news(LINE[i].pic, LINE[i].n, '새 메뉴를 팝니다', 'gold'); H.cheer('', 22); }
     else if (step) { snd.fx('star', { vol: .8 }); buzz(25); news(LINE[i].pic, '매출 두 배!', `${LINE[i].n} ${to}단계`, 'gold'); H.cheer('', 20); } else { snd.fx('coin', { rate: 1 + (to % 10) * .05, vol: .55 }); buzz(8); H.cheer('', 5); }
   },
-  gear(x) { if (mode !== 'home') return; panel.after({ k: 'gear' }); stage(); size(fit.w, fit.h); snd.fx('win', { vol: .8 }); buzz([20, 30, 30]); news('g_' + x.id, x.n, `모든 매출 ${x.m}배`, 'gold'); H.cheer(x.id, 26); },
+  can: () => still() && !panel.isTall() && !H.shut && S.tut > 0, crowd,
+  gear(x) { if (S.gear === 1 && !S.g) shop.soon(1.5); if (mode !== 'home') return; panel.after({ k: 'gear' }); stage(); size(fit.w, fit.h); snd.fx('win', { vol: .8 }); buzz([20, 30, 30]); news('g_' + x.id, x.n, `모든 매출 ${x.m}배`, 'gold'); H.cheer(x.id, 26); },
   gift() { if (!still() || H.cat || S.tut < 3) return; H.gift(true); cat = TIME.gift; snd.fx('meow', { vol: .6 }); }
 });
 panel.use({
-  tap() { panel.tick(); }, poor: n => poor(n, () => market('sg')), move: moving,
+  tap() { panel.tick(); if (due(S) === 1 && S.pick.length < 9) setTimeout(() => still() && due(S) && !shop.crowded() && choose(), 1500); }, knack: () => choose(), sweet: n => { if (mode === 'home') toast(`별사탕 ${n}개가 들어왔습니다. 지금 ${S.candy.toLocaleString('ko-KR')}개`); }, poor: n => poor(n, () => market('sg')), move: moving,
   crew(k) { const w = STAFF[k], l = staff(S, k); stage(); H.cheer(k === 'mgr' ? 'mgr' : 'alba', 20); news('w_' + w.pic, l > 1 ? `${w.n} ${l}단계` : w.n, w.v ? `${w.t} ${w.v(l)}` : w.t, 'gold'); }
 });
+
+/* ---------- 북적이는 시간 ---------- */
+const cbox = $('#crowd'), cbar = $('#crowd u'); let run0 = 0;
+function crowd(on) {
+  cbox.hidden = !on || mode !== 'home'; hud.classList.toggle('busy', on); if (!on) { if (run0 > 0 && mode === 'home') news('coin', '+' + won(rnd(run0)), '눌러서 더 번 돈', 'gold'); run0 = 0; return; }
+  run0 = 0; coach(''); if (mode !== 'home') return; snd.fx('fever', { vol: .8 }); buzz([20, 30, 40]); H.cheer('', 26); if (!soft) cbox.animate([{ transform: 'translateX(-50%) scale(.4)' }, { transform: 'translateX(-50%) scale(1.1)', offset: .6 }, { transform: 'translateX(-50%)' }], 360);
+}
+let nth = 0; function punch(x, y) {
+  const v = shop.hit(); if (!v) return; run0 += v; nth++; const e = el('b', '', '+' + won(rnd(v))); e.style.left = Math.max(54, Math.min(fit.w - 54, x)) + 'px'; e.style.top = y - 16 + 'px'; up.append(e); e.animate([{ transform: 'translate(-50%,0) scale(.5)', opacity: 0 }, { transform: 'translate(-50%,-18px) scale(1.2)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-58px)', opacity: 0 }], { duration: 620, easing: 'ease-out' }).onfinish = () => e.remove(); H.cheer('', 3); snd.fx('sell', { rate: 1 + (nth % 12) * .05, vol: .5 }); buzz(6);
+}
+
+/* ---------- 비법 고르기 ---------- */
+/* 고르면 지금 매출이 얼마가 되는지 함께 보여준다. 나중에 커지는 것도 있어서 답은 하나가 아니다 */
+function choose() {
+  if (!still() || !due(S)) return; panel.tall(false); snd.fx('page'); const now = income(S), l = offer(S), note = k => { S.pick.push(k); const v = income(S); S.pick.pop(); return v > now * 1.001 ? `지금 매출 +${Math.round((v / now - 1) * 100)}%` : '지금 매출은 그대로'; };
+  const s = sheet(`${X}<h2>비법 고르기</h2><p>이 동네에 있는 동안 이어집니다.</p><div class="knacks">${l.map(k => { const q = knackOf(k), n = knack(S, k); return `<button data-a="k:${k.replace(':', '-')}">${img(q.pic, 56)}<span><b>${q.n}${n ? ` ${n + 1}번째` : ''}</b>${q.t}<em>${note(k)}</em>${q.z ? `<small>${q.z}</small>` : ''}</span></button>`; }).join('')}</div>`, { x: () => s.close(), k: k => { k = k.replace('-', ':'); if (!learn(S, k)) return; s.close(); save(); snd.fx('win', { vol: .8 }); buzz([20, 30, 30]); H.cheer('', 24); const q = knackOf(k); news(q.pic, q.n, q.t, 'gold'); panel.draw(); if (due(S)) setTimeout(choose, 500); } }, { cls: 'person', esc: () => s.close() });
+}
 
 /* ---------- 길고양이의 선물 ---------- */
 let cat = 0; function present() {
@@ -80,7 +98,11 @@ let veil = 0; function wipe(f, then) { if (wiping) return; wiping = true; const 
 const fish = () => LINE.flatMap((l, i) => S.lv[i] && l.f >= 0 ? [l.f] : []).slice(-4);
 function bake() {
   dough(); if (!still()) return; snd.fx('tap'); if (!knead()) return empty(); save(); if (S.tut < 3) { S.tut = 3; coach(''); } const l = Object.keys(EV), event = S.plays > 1 && Math.random() < .5 ? l[Math.floor(Math.random() * l.length)] : '';
-  const o = { menu: fish(), cells: S.gear > 3 ? 9 : 6, unit: income(S) * PAY / PAR * (1 + .25 * staff(S, 'rabbit')), event, tut: S.tip.bake !== 1 }; wipe(() => { mode = 'play'; arm(); hud.hidden = true; extra = false; play.begin(C, o, close); size(fit.w, fit.h); snd.music('play', true); play.open(); });
+  const o = { menu: fish(), cells: S.gear > 3 ? 9 : 6, unit: income(S) * paySec(S.plays) / PAR * (1 + .25 * staff(S, 'rabbit')) * 1.6 ** knack(S, 'hand'), event, tut: S.tip.bake !== 1 }; wipe(() => { mode = 'play'; arm(); hud.hidden = true; extra = false; play.begin(counter(), o, close); size(fit.w, fit.h); snd.music('play', true); if (o.tut) rules(play.open); else play.open(); });
+}
+/* 처음 굽는 사람에게 규칙을 먼저 보여준다. 닫을 때까지 시간이 멈춘다 */
+function rules(go) {
+  const s = sheet(`<h2>직접 굽기</h2><ol class="rules"><li><i class="r1"><b></b></i><span>바늘이 <em>초록 칸</em>에 오면 화면을 한 번 누릅니다. 뒤집을 때 한 번, 꺼낼 때 한 번입니다.</span></li><li><i class="r2">+4%</i><span>연속으로 맞히면 값이 계속 오릅니다.</span></li><li><i class="r3">${I.star}</i><span>판 돈이 쌓이면 별이 켜집니다. 첫 별을 받으면 <em class="sg">${img('candy', 20)}${REWARD.star1}</em></span></li></ol><p>두 판은 연습이라 시간이 안 갑니다.</p><button class="btn wide" data-a="ok">굽기 시작</button>`, { ok: () => { s.close(); snd.fx('tap'); go(); } }, { cls: 'person', esc: () => s.acts.ok() });
 }
 function empty() {
   const n = left('dough', 5), s = sheet(`${X}<div class="pic">${img('dough', 112)}</div><h2>반죽이 떨어졌습니다</h2><p>${clock(dough() / 1000)} 뒤에 한 통이 찹니다. 최대 ${most()}통까지 모입니다.</p>${n ? adText('반죽 한 통 받기') + `<small>오늘 ${n}번 남았습니다</small>` : '<small>오늘 받을 수 있는 반죽을 다 받았습니다</small>'}`, { x: () => s.close(), ad: (_, b) => ad(b, () => { used('dough'); S.dough++; save(); s.close(); setTimeout(bake, 60); }) }, { cls: 'person', esc: () => s.close() });
@@ -92,8 +114,8 @@ function close(G) {
 }
 function settle(G) {
   const n = Math.min(3, G.stars), king = G.stars > 3, sum = G.earn, score = Math.round(sum / (PAR * G.unit * (EV[G.event]?.pr || 1)) * 100), rec = score > S.best && S.plays > 0, three = n > 2 && S.star3 !== today(); let dbl = extra;
-  S.coin += sum; S.earned += sum; S.paw += G.stole; S.crown += king ? 1 : 0; S.best = Math.max(S.best, score); S.plays++; S.sold += G.batch * G.cells; S.stars += n; S.air = 1; S.tip.first = 1; golden = G.golds > 0; if (three) { S.star3 = today(); S.candy += REWARD.star3; } bump('play'); bump('stars', n); save();
-  const rows = [['구운 붕어빵', G.batch * G.cells + '개'], ['완벽한 판', `${G.perfect}번`], ['최고 연속', G.best + '번'], ...(G.golds ? [['황금 붕어빵', G.golds * G.cells + '개']] : []), ...(G.caught || G.stole ? [['길고양이', G.stole ? '<span class="w">하나 물고 감</span>' : '쫓아냄']] : []), ['솜씨', `${score}점${rec ? '' : S.best ? ` <small>최고 ${S.best}</small>` : ''}`], ...(three ? [['오늘 첫 별 세 개', `<em class="sg">${img('candy', 20)}${REWARD.star3}</em>`]] : [])];
+  S.coin += sum; S.earned += sum; S.paw += G.stole; S.crown += king ? 1 : 0; S.best = Math.max(S.best, score); S.plays++; S.sold += G.batch * G.cells; S.stars += n; S.air = 1; S.tip.first = 1; golden = G.golds > 0; const one = n > 0 && S.tip.star1 !== 1; if (one) { S.tip.star1 = 1; S.candy += REWARD.star1; } if (three) { S.star3 = today(); S.candy += REWARD.star3; } bump('play'); bump('stars', n); save();
+  const rows = [['구운 붕어빵', G.batch * G.cells + '개'], ['완벽한 판', `${G.perfect}번`], ['최고 연속', G.best + '번'], ...(G.golds ? [['황금 붕어빵', G.golds * G.cells + '개']] : []), ...(G.caught || G.stole ? [['길고양이', G.stole ? '<span class="w">하나 물고 감</span>' : '쫓아냄']] : []), ['솜씨', `${score}점${rec ? '' : S.best ? ` <small>최고 ${S.best}</small>` : ''}`], ...(one ? [['처음 받은 별', `<em class="sg">${img('candy', 20)}${REWARD.star1}</em>`]] : []), ...(three ? [['오늘 첫 별 세 개', `<em class="sg">${img('candy', 20)}${REWARD.star3}</em>`]] : [])];
   const tip = n > 2 ? '' : G.burnt > 2 ? '늦으면 탑니다. 버튼이 초록색이 되면 바로 누르세요.' : G.perfect < G.batch / 2 ? '바늘이 초록 칸 한가운데에 있을 때 누르면 값을 더 받습니다.' : '연속으로 맞힐수록 값이 오릅니다.';
   const s = sheet(`<div class="paper"><h2>오늘의 영수증</h2><small class="cap">${townName(S.g)}</small><dl>${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><div class="total"><span>합계</span><b>0원</b></div><div class="aim"><span>${king ? '왕관까지 받았습니다' : `${['별 하나', '별 둘', '별 셋', '왕관'][n]}까지 ${won(G.aim[n] - sum)} 모자랐습니다`}</span>${rec ? '<em>신기록</em>' : ''}</div><div class="stamps" role="img" aria-label="별 ${n}개${king ? ', 왕관' : ''}">${[0, 1, 2].map(i => `<i class="${i < n ? 'y' : ''}">${I.star}</i>`).join('')}${king ? `<i class="y cr">${I.crown}</i>` : ''}</div>${tip ? `<p class="tip">${tip}</p>` : ''}</div><div class="acts">${adText('두 배 받기')}<div class="two"><button class="btn wood air" data-a="air">한입 방송</button><button class="btn" data-a="ok">가게로</button></div></div>`,
     { ad: (_, b) => ad(b, () => { dbl = true; S.coin += sum; S.earned += sum; save(); snd.fx('sell'); b.remove(); roll($('.total b', s.b), sum, sum * 2, 800, won, true); }), air: () => { s.close(); onair(); }, ok: () => { s.close(); after(dbl); } }, { cls: 'bill', esc: () => s.acts.ok() });
@@ -115,16 +137,16 @@ function airing() { if (S.air) return onair(); const s = sheet(`${X}<div class="
 /* ---------- 처음 하는 사람에게 ---------- */
 /* 0 추천 단추, 1 꾹 누르기, 2 직접 굽기, 3 다 배움 */
 let hint = '', shownAt = 0;
-/* 말풍선은 목록 위에 띄워서 노점을 가리지 않는다. 가리키는 단추에 붙인다 */
+/* 말풍선은 목록을 가리지 않게 판 바로 위에 띄우고, 손가락만 단추를 가리킨다 */
 function coach(k, t, at) {
-  if (hint === k) return; hint = k; const e = $('#tut'); e.hidden = !k; if (!k) return; shownAt = performance.now(); e.className = 'on-home'; $('p', e).textContent = t; const h = $('#hand'), b = $('.talk', e), a = app.getBoundingClientRect(), r = at.getBoundingClientRect(), l = $('#rows').getBoundingClientRect(), low = r.top > l.top;
-  b.style.top = low ? '' : l.top - a.top + 6 + 'px'; b.style.bottom = low ? a.bottom - r.top + 12 + 'px' : 'auto'; h.hidden = false; h.style.left = r.left - a.left + r.width * .76 + 'px'; h.style.top = r.top - a.top + r.height * .5 + 'px'; snd.talk(.8, 3, { vol: .35 });
+  if (hint === k) return; hint = k; const e = $('#tut'); e.hidden = !k; if (!k) return; shownAt = performance.now(); e.className = 'on-home'; $('p', e).textContent = t; const h = $('#hand'), b = $('.talk', e), a = app.getBoundingClientRect(), r = at.getBoundingClientRect(); hud.classList.toggle('new', S.tut < 2);
+  const y = k === 'bake' ? r.top : $('#panel').getBoundingClientRect().top; b.style.top = ''; b.style.bottom = a.bottom - y + 12 + 'px'; h.hidden = false; h.style.left = r.left - a.left + r.width * .76 + 'px'; h.style.top = r.top - a.top + r.height * .5 + 'px'; snd.talk(.8, 3, { vol: .35 });
 }
 function lesson() {
-  if (S.tut > 2) return; if (!still()) { if (hint) coach(''); return; } const b = $('#best').classList.contains('ok'), L = S.lv[0], old = performance.now() - shownAt;
+  if (S.tut > 2) return; if (!still() || shop.crowded() || panel.isTall()) { if (hint) coach(''); return; } const b = $('#best').classList.contains('ok'), L = S.lv[0], old = performance.now() - shownAt;
   if (!S.tut) { if (L > 2 || S.gear) { S.tut = 1; coach(''); } else if (b) coach('best', '가게는 스스로 돈을 법니다. 돈이 모이면 이 단추로 키우세요.', $('#best')); else if (hint) coach(''); }
-  else if (S.tut === 1) { if (S.gear || L > 11) { S.tut = 2; coach(''); shownAt = performance.now(); } else if (b && L > 3 && hint !== 'hold2') coach('hold', '꾹 누르고 있으면 살 수 있는 만큼 이어서 키웁니다.', $('#best')); if (hint === 'hold' && old > 7000) { coach(''); hint = 'hold2'; } }
-  else if (S.lv[0] > 9 && old > 2500 && hint !== 'bake2') { coach('bake', '직접 구우면 10분치 매출을 한꺼번에 법니다. 한번 해 보세요!', $('#bake')); if (old > 14000 && hint === 'bake') { S.tut = 3; coach(''); save(); } }
+  else if (S.tut === 1) { if (S.gear || L > 11) { S.tut = 2; coach(''); hud.classList.remove('new'); shownAt = performance.now(); } else if (b && L > 3 && hint !== 'hold2') coach('hold', '꾹 누르고 있으면 살 수 있는 만큼 이어서 키웁니다.', $('#best')); if (hint === 'hold' && old > 7000) { coach(''); hint = 'hold2'; } }
+  else if (due(S) < 1 && old > 2500 && hint !== 'bake2') { coach('bake', '직접 구우면 목돈이 들어옵니다. 첫 별을 받으면 별사탕도 드립니다!', $('#bake')); if (old > 14000 && hint === 'bake') { S.tut = 3; coach(''); save(); } }
 }
 
 /* ---------- 버튼 ---------- */
@@ -134,11 +156,11 @@ $('#pause').onclick = pause; $('#gear').onclick = () => { snd.fx('tap'); setting
 $('#twice').onclick = e => { const t = Date.now(); if (S.boost - t > TIME.cap - TIME.twice) { snd.fx('tap'); return toast('두 배 시간은 4시간까지 모을 수 있습니다'); } snd.fx('tap'); ad(e.currentTarget, () => { S.boost = Math.max(Date.now(), S.boost) + TIME.twice; save(); snd.fx('win'); panel.tick(); news('m_two', '매출 두 배', `${clock((S.boost - Date.now()) / 1000)} 동안 이어집니다`, 'gold'); }); };
 hud.addEventListener('click', e => { const b = e.target.closest('[data-m],[data-t]'); if (!b || !still()) return; snd.fx('tap'); if (b.dataset.t) return panel.open(b.dataset.t); ({ quest, gift: attend, air: airing, book, store: () => market(), deco: decorate })[b.dataset.m](home1); });
 /* 동물을 누르면 폴짝 뛴다 */
-hud.addEventListener('pointerdown', e => { if (e.target !== hud || !still()) return; const r = app.getBoundingClientRect(), id = H.poke(e.clientX - r.left, e.clientY - r.top); if (id) { snd.talk(WHO[id]?.pitch || 1, 2, { vol: .4 }); buzz(8); } });
+hud.addEventListener('pointerdown', e => { if (e.target !== hud || !still()) return; if (panel.isTall()) return panel.tall(false); const r = app.getBoundingClientRect(); if (shop.crowded()) return punch(e.clientX - r.left, e.clientY - r.top); const id = H.poke(e.clientX - r.left, e.clientY - r.top); if (id) { snd.talk(WHO[id]?.pitch || 1, 2, { vol: .4 }); buzz(8); } });
 /* 노점 꾸미기. 아래 창을 뺀 자리에 노점을 맞춘다 */
 function decorate() { hud.hidden = trimming = H.shut = true; H.clear(); cat = 0; dress(H, stage, () => { trimming = false; home(true); }, { poor: n => poor(n, () => { top()?.esc(); market('sg'); }), store: () => market() }); size(fit.w, fit.h); }
 /* 뒤로 가기: 창을 닫거나 잠깐 멈춘다 */
-export function back() { if (inAd() || wiping) return true; if (busy()) { top().esc?.(); return true; } if (mode === 'play') { pause(); return true; } if (mode === 'live') { air.stop(); return true; } return false; }
+export function back() { if (inAd() || wiping) return true; if (busy()) { top().esc?.(); return true; } if (mode === 'play') { pause(); return true; } if (mode === 'live') { air.stop(); return true; } if (panel.isTall()) { panel.tall(false); return true; } return false; }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && back()) e.preventDefault(); });
 window.onBack = back; // 안드로이드 앱은 MainActivity가 부른다
 let armed = false; const arm = () => { if (armed || window.Capacitor?.isNativePlatform?.()) return; try { history.pushState(1, ''); armed = true; } catch (e) {} }; watch(() => busy() && arm());
@@ -153,19 +175,21 @@ function frame(now) {
   if (mode === 'play') { const stop = busy() || inAd(); if (full) return; play.step(dt, stop); C.draw(); if (!stop) { if (fit.meter(ms) && fit.k < 1.1) C.key.castShadow = false; } }
   else if (mode === 'live') { const stop = busy() || inAd(); air.step(dt, stop); L.draw(); if (!stop && fit.meter(ms) && fit.k < 1.1) L.key.castShadow = false; }
   else {
-    acc += dt; if (full) { acc = 0; return; } if (!trimming && (pt += ms) > 110) { pt = 0; panel.tick(); lesson(); } if (acc < 1 / 32) return; H.step(acc); if (cat > 0 && (cat -= acc) <= 0) H.gift(false); acc = 0; H.draw(); const p = H.giftAt(); stray.hidden = !p; if (p) stray.style.transform = `translate(${p.x}px,${p.y}px)`;
+    acc += dt; if (full) { acc = 0; return; } if (!trimming && (pt += ms) > 110) { pt = 0; panel.tick(); lesson(); const c = shop.crowded(); if (!cbox.hidden) cbar.style.transform = `scaleX(${c / shop.CROWD})`; if (cbox.hidden !== !c) cbox.hidden = !c; } if (acc < 1 / 32) return; H.step(acc); if (cat > 0 && (cat -= acc) <= 0) H.gift(false); acc = 0; H.draw(); const p = H.giftAt(); stray.hidden = !p; if (p) stray.style.transform = `translate(${p.x}px,${p.y}px)`;
   }
 }
-/* 굽기를 처음 켤 때 끊기지 않도록 재질을 미리 만들어 둔다 */
+/* 직접 굽기 장면은 가게가 뜬 뒤에 만든다. 처음 켤 때 끊기지 않도록 재질도 미리 만들어 둔다 */
+function counter() { if (!C) { C = new Counter(R, env); C.still = soft; if (soft) C.wx.m.visible = false; warm(); } return C; }
 function warm() { C.setPan(6); C.setMenu(FILL.slice(0, 2)); C.town(townOf(S.g)); C.theme(S.skin); C.size(fit.w, fit.h, 150, 150); C.pour(0, FILL[1], false); C.pour(1, FILL[0], true); C.seat(0, 'rabbit'); C.seat(1, 'bear'); C.seat(2, 'dog'); C.stock([5, 5]); C.flash(0, 3); const G = { fever: 1, m: [1, 1, 0, 0, 0, 0].map(st => ({ st, q: .5, ok: true })) }; for (let i = 0; i < 4; i++) C.step(.1, G, .1); C.draw(); C.clear(); C.fever = 0; }
 /* 처음 하는 사람은 바로 하나 살 수 있는 돈으로 시작한다 */
-const fresh = () => { if (!S.tut && !S.earned) S.coin = Math.max(S.coin, 5000); };
+const fresh = () => { if (!S.tut && !S.earned) S.coin = Math.max(S.coin, 5e4); };
 function start0(d) {
   if (d?.S) put(d.S); else load(); fresh(); $('#load').classList.add('bye'); setTimeout(() => $('#load').remove(), 500);
-  C.still = H.still = soft; if (soft) C.wx.m.visible = H.wx.m.visible = false; warm(); const a = shop.back(); if (a) owed = a; home(); requestAnimationFrame(frame); if (!purse.noAds()) window.Ads?.warm(); purse.start().then(l => { if (l.length) { if (mode === 'home' && !trimming) home(true); toast(`상품 ${l.length}개를 받았습니다`); } });
-  setTimeout(() => { for (const n of [...Object.keys(DECO).map(k => 'd_' + k), ...Object.keys(THEME).filter(k => k !== 'red').map(k => 't_' + k), ...'g_case g_pan g_table g_call g_bike g_balloon s_first s_twice s_noads s_pass s_time s_candy1 s_candy2 s_candy3 s_candy4'.split(' ')]) new Image().src = `img/${n}.webp`; }, 4000); // 나중에 쓸 그림은 켜진 뒤에 받아 둔다
+  H.still = soft; if (soft) H.wx.m.visible = false; const a = shop.back(); if (a) owed = a; home(); requestAnimationFrame(frame); if (!purse.noAds()) window.Ads?.warm(); purse.start().then(l => { if (l.length) { if (mode === 'home' && !trimming) home(true); toast(`상품 ${l.length}개를 받았습니다`); } });
+  setTimeout(() => { if (mode === 'home') counter(); }, 2600); setTimeout(() => snd.warm(), 900);
+  setTimeout(() => { for (const n of [...'fish2 fish3 fish4 fish5 fish6 fish7 odeng w_helper w_dog w_fox w_raccoon w_penguin w_hamster w_pig w_squirrel w_owl w_tiger w_stray w_panda u_fever g_stove dough'.split(' '), ...Object.keys(DECO).map(k => 'd_' + k), ...Object.keys(THEME).filter(k => k !== 'red').map(k => 't_' + k), ...'g_case g_pan g_table g_call g_bike g_balloon s_first s_twice s_noads s_pass s_time s_candy1 s_candy2 s_candy3 s_candy4'.split(' ')]) new Image().src = `img/${n}.webp`; }, 1500); // 나중에 쓸 그림은 켜진 뒤에 받아 둔다
 }
 export async function boot() {
-  R = makeRenderer(cv); cv.addEventListener('webglcontextlost', e => { e.preventDefault(); save(); toast('화면을 다시 불러옵니다'); setTimeout(() => location.reload(), 900); }); env = nightEnv(R); C = new Counter(R, env); H = new Home(R, env); window.__gl = () => R.info; fit = new Fit(R, app, size); play.guard(() => busy() || inAd() || wiping);
+  R = makeRenderer(cv); cv.addEventListener('webglcontextlost', e => { e.preventDefault(); save(); toast('화면을 다시 불러옵니다'); setTimeout(() => location.reload(), 900); }); env = nightEnv(R); H = new Home(R, env); window.__gl = () => R.info; fit = new Fit(R, app, size); play.guard(() => busy() || inAd() || wiping);
   const h = window.claude?.hot; h?.snapshot?.(() => ({ S })); h?.ready ? h.ready(start0) : start0(h?.data);
 }

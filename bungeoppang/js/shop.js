@@ -1,13 +1,18 @@
 /* 스스로 도는 가게. 화면이 무엇을 보여주든 돈이 쌓이고 손님이 온다. 장면과 판은 hear로 소식을 듣는다 */
 import { LINE, GEAR, WHO, TIME } from './data.js';
 import { S, save, bump, talks } from './save.js';
-import { run, best, grow, equip, income, boost, staff, nextStep, lines, away as rest } from './idle.js';
+import { run, best, grow, equip, income, boost, staff, knack, nextStep, lines, away as rest } from './idle.js';
 
 let on = {}, wait = 1.2, auto = 0, keep = 10, gift = TIME.cat[0], seen = [];
 export const hear = o => on = o;
 /* 아직 화면에 보여 주지 않은 매출. 손님이 값을 치를 때마다 이만큼 떠오른다 */
 let till = 0; export const pay = () => { const v = till; till = 0; return v; };
 export const second = () => income(S) * boost(S);
+/* 북적이는 시간: 가끔 손님이 몰려와 매출이 세 배가 되고, 노점을 누르면 더 판다 */
+export const CROWD = 12; let crowd = 0, next = 45, taps = 0;
+export const crowded = () => crowd, crowdMul = () => 3 * (1 + knack(S, 'crowd'));
+export const soon = s => { if (!crowd) next = Math.min(next, s); };
+export function hit() { if (!crowd || taps < 1) return 0; taps--; const v = Math.max(1, second() * .5 * (1 + knack(S, 'crowd'))); S.coin += v; S.earned += v; return v; }
 /* 손님이 오는 간격(초). 설비가 늘수록 북적인다 */
 export const gap = () => 3.4 - .15 * S.gear;
 const open = k => { const [g, n] = WHO[k].at; return S.g > g || S.g === g && S.lv.filter(Boolean).length >= n; };
@@ -28,7 +33,9 @@ export function buy(b) {
 export function push() { const b = best(S); return b.k !== 'save' && b.k !== 'move' && b.c <= S.coin && buy(b); }
 
 export function step(dt) {
-  till += run(S, dt); if ((wait -= dt) <= 0) { wait += gap() * (.8 + Math.random() * .4); if (wait < 0) wait = 1; visit(); }
+  till += run(S, dt * (crowd ? crowdMul() : 1)); taps = Math.min(8, taps + dt * 9);
+  if (crowd) { if ((crowd -= dt) <= 0) { crowd = 0; next = 150 + Math.random() * 60; on.crowd?.(false); } else wait = Math.min(wait, .7); } else if ((next -= dt) <= 0) { if (on.can?.() === false) next = 3; else { crowd = CROWD; on.crowd?.(true); } }
+  if ((wait -= dt) <= 0) { wait += gap() * (.8 + Math.random() * .4); if (wait < 0) wait = 1; visit(); }
   if (S.auto && staff(S, 'mgr') && (auto -= dt) <= 0) { auto = 1.4; if (push()) on.auto?.(); }
   if ((gift -= dt) <= 0) { gift = TIME.cat[0] + Math.random() * TIME.cat[1]; on.gift?.(); } if ((keep -= dt) <= 0) { keep = 10; save(); }
 }

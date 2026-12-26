@@ -1,11 +1,11 @@
 /* 저장. 예전 판의 기록도 이어받는다. v: 물건 이름은 data.js를 따른다 */
-import { LINE, GEAR, STAFF, THEME, QUEST, ACH, REWARD, WHO, LOVE, FAN, DECO, dress, rnd } from './data.js';
+import { LINE, GEAR, STAFF, THEME, KNACK, QUEST, ACH, REWARD, WHO, LOVE, FAN, DECO, dress, rnd } from './data.js';
 import { income, lines, passOn } from './idle.js';
 const KEY = 'bungeoppang3', OLD = ['bungeoppang2', 'bungeoppang1'], HOUR = 36e5;
 export const DOUGH = 20 * 6e4; // 반죽 한 통이 차는 시간
 export const today = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 const blank = () => ({ v: 3,
-  g: 0, coin: 0, lv: LINE.map((_, i) => i ? 0 : 1), gear: 0, earned: 0, guests: 0, top: 1, boost: 0, // 가게: 이사 횟수, 돈, 메뉴 단계, 설비, 두 배 매출이 끝나는 때
+  g: 0, coin: 0, lv: LINE.map((_, i) => i ? 0 : 1), gear: 0, pick: [], earned: 0, guests: 0, top: 1, boost: 0, // 가게: 이사 횟수, 돈, 메뉴 단계, 설비, 두 배 매출이 끝나는 때
   candy: 0, staff: {}, auto: true, decos: [], on: [], skins: ['red'], skin: 'red', // 별사탕과 이사해도 남는 것
   buy: {}, tok: [], pass: 0, passd: '', add: '', adn: {}, // 산 것(1 진짜, 2 시험), 처리한 영수증, 패스가 끝나는 때, 오늘 본 광고 수
   dough: 3, dt: 0, plays: 0, stars: 0, crown: 0, best: 0, skill: 0, sold: 0, paw: 0, star3: '', // 직접 굽기
@@ -17,7 +17,7 @@ const num = (v, d = 0) => Number.isFinite(v) ? Math.max(0, v) : d, int = (v, d =
 export function put(o) {
   const b = blank(); if (o && typeof o === 'object') {
     for (const k of ['coin', 'earned', 'best', 'skill', 'last', 'boost', 'pass', 'dt']) b[k] = num(o[k], b[k]); for (const k of ['g', 'guests', 'candy', 'plays', 'stars', 'crown', 'sold', 'paw', 'fan', 'aired', 'streak', 'tut']) b[k] = int(o[k], b[k]); for (const k of ['passd', 'add', 'star3', 'got', 'qdate']) b[k] = str(o[k]);
-    const n = lines(b.g); b.lv = b.lv.map((v, i) => i < n ? Math.min(2000, int(o.lv?.[i], v)) : 0); b.lv[0] = Math.max(1, b.lv[0]); for (let i = 1; i < n; i++) if (!b.lv[i - 1]) b.lv[i] = 0; b.gear = Math.min(GEAR.length, int(o.gear)); b.top = Math.max(int(o.top, 1), ...b.lv); b.dough = Math.min(5, int(o.dough, 3)); b.air = o.air ? 1 : 0; b.auto = o.auto !== false;
+    const n = lines(b.g); b.lv = b.lv.map((v, i) => i < n ? Math.min(2000, int(o.lv?.[i], v)) : 0); b.lv[0] = Math.max(1, b.lv[0]); for (let i = 1; i < n; i++) if (!b.lv[i - 1]) b.lv[i] = 0; b.gear = Math.min(GEAR.length, int(o.gear)); if (Array.isArray(o.pick)) b.pick = o.pick.filter(k => typeof k === 'string' && (Object.hasOwn(KNACK, k) || /^l:[0-8]$/.test(k))).slice(0, b.gear); b.top = Math.max(int(o.top, 1), ...b.lv); b.dough = Math.min(5, int(o.dough, 3)); b.air = o.air ? 1 : 0; b.auto = o.auto !== false;
     for (const k in STAFF) if (int(o.staff?.[k])) b.staff[k] = Math.min(STAFF[k].max, int(o.staff[k])); for (const k of ['noads', 'twice', 'first', 'moon']) if ([1, 2].includes(o.buy?.[k])) b.buy[k] = o.buy[k]; if (Array.isArray(o.tok)) b.tok = o.tok.filter(t => typeof t === 'string').slice(-60); for (const k of ['candy', 'dough']) if (int(o.adn?.[k])) b.adn[k] = int(o.adn[k]); for (const k in o.tip || {}) if (o.tip[k] === 1) b.tip[k] = 1;
     b.decos = Object.keys(DECO).filter(k => o.decos?.includes?.(k)); b.on = b.decos.filter(k => o.on?.includes?.(k)).reduce((l, k) => l.some(x => DECO[x].s === DECO[k].s) ? l : [...l, k], []); b.skins = Object.keys(THEME).filter(k => k === 'red' || o.skins?.includes?.(k)); if (b.skins.includes(o.skin)) b.skin = o.skin;
     b.fanm = Math.min(FAN.length, int(o.fanm)); b.bite = b.bite.map((_, i) => int(o.bite?.[i])); for (const k in WHO) { if (num(o.love?.[k])) b.love[k] = num(o.love[k]); if (int(o.told?.[k])) b.told[k] = Math.min(3, int(o.told[k])); } b.met = Object.keys(WHO).filter(k => o.met?.includes?.(k));
