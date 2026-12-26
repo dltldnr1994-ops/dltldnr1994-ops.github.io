@@ -16,6 +16,7 @@ import { book, quest, attend, setting, hello, renew } from './wins.js';
 import { store, poor } from './store.js';
 import * as play from './play.js';
 import * as air from './air.js';
+import { tell as scene, album, ready, arrive, TALES } from './story.js';
 import { dress } from './dress.js';
 
 const cv = $('#gl'), hud = $('#home'), up = $('#rise'), soft = matchMedia('(prefers-reduced-motion:reduce)').matches; let R, C, H, L, env, fit, mode = 'home', prev = 0, acc = 0, wiping = false, extra = false, golden = false, owed = null, told = false;
@@ -34,9 +35,10 @@ function home(quiet) { mode = 'home'; panel.tall(false); hud.classList.toggle('n
 const home1 = () => home(true), still = () => mode === 'home' && !busy() && !wiping && !inAd() && !trimming;
 /* 오랜만에 온 사람에게 차례로: 새 판 안내, 비운 사이 번 돈, 단골 패스, 출석 */
 function greet() {
-  if (!still()) return; if (moved && !told) { told = true; return renew(greet); }
+  if (!still()) return; if (!S.tut && !S.tale && !moved) return scene(0, greet); if (moved && !told) { told = true; return renew(greet); }
   if (owed) { const a = owed; owed = null; return hello(a, () => { S.coin += a.v; S.earned += a.v; save(); }, greet); }
-  if (passOn(S) && S.passd !== today()) { S.passd = today(); S.candy += 50; save(); snd.fx('star'); toast('단골 패스 별사탕 50개를 받았습니다'); } if (S.tut > 2 && daily().can && !told2) { told2 = true; attend(greet); }
+  if (S.tale && arrive()) return scene(S.tale, greet);
+  if (passOn(S) && S.passd !== today()) { S.passd = today(); S.candy += 50; save(); snd.fx('star'); toast('단골 패스 별사탕 50개를 받았습니다'); } if (S.tut > 2 && daily().can && !told2) { told2 = true; return attend(greet); }
 }
 let told2 = false;
 /* 화면으로 돌아왔을 때. 비운 사이 번 돈은 먼저 넣고, 가게 화면에서 보여준다 */
@@ -55,7 +57,7 @@ shop.hear({
     else if (step) { snd.fx('star', { vol: .8 }); buzz(25); news(LINE[i].pic, '매출 두 배!', `${LINE[i].n} ${to}단계`, 'gold'); H.cheer('', 20); } else { snd.fx('coin', { rate: 1 + (to % 10) * .05, vol: .55 }); buzz(8); H.cheer('', 5); }
   },
   can: () => still() && !panel.isTall() && !H.shut && S.tut > 0, crowd,
-  gear(x) { if (S.gear === 1 && !S.g) shop.soon(1.5); if (mode !== 'home') return; panel.after({ k: 'gear' }); stage(); size(fit.w, fit.h); snd.fx('win', { vol: .8 }); buzz([20, 30, 30]); news('g_' + x.id, x.n, `모든 매출 ${x.m}배`, 'gold'); H.cheer(x.id, 26); },
+  gear(x) { if (ready() && TALES[S.tale].g === S.g && TALES[S.tale].gear === S.gear) setTimeout(() => mode === 'home' && news('w_boss', '새 이야기', TALES[S.tale]?.n || ''), 2500); if (S.gear === 1 && !S.g) shop.soon(1.5); if (mode !== 'home') return; panel.after({ k: 'gear' }); stage(); size(fit.w, fit.h); snd.fx('win', { vol: .8 }); buzz([20, 30, 30]); news('g_' + x.id, x.n, `모든 매출 ${x.m}배`, 'gold'); H.cheer(x.id, 26); },
   gift() { if (!still() || H.cat || S.tut < 3) return; H.gift(true); cat = TIME.gift; snd.fx('meow', { vol: .6 }); }
 });
 panel.use({
@@ -89,7 +91,7 @@ let cat = 0; function present() {
 /* ---------- 이사 ---------- */
 function moving() {
   const g = S.g + 1, more = lines(g) > lines(S.g); snd.fx('tap');
-  const s = sheet(`${X}<div class="pic">${img(S.skin === 'red' ? 'm_cart' : 't_' + S.skin, 128)}</div><h2>${josa(townName(g), '으로', '로')} 이사</h2><p>메뉴와 설비는 새로 갖춥니다. 식구와 단골, 꾸미기는 함께 갑니다.</p><dl class="gains"><div><dt>모든 매출</dt><dd>+${STARDOM * 100}%</dd></div>${more ? `<div><dt>새 메뉴</dt><dd>${LINE[lines(g) - 1].n}</dd></div>` : ''}<div><dt>이사 선물</dt><dd><em class="sg">${img('candy', 22)}${REWARD.move}</em></dd></div></dl><button class="btn wide" data-a="go">이사하기</button>`, { x: () => s.close(), go: () => { s.close(); if (!move(S)) return; S.candy += REWARD.move; save(); wipe(() => { H.clear(); home(true); }, () => { snd.fx('win'); const t = townOf(S.g); news('m_cart', townName(S.g), TOWN[t].say, 'gold'); toast(`이사 선물로 별사탕 ${REWARD.move}개를 받았습니다`); }); } }, { cls: 'person', esc: () => s.close() });
+  const s = sheet(`${X}<div class="pic">${img(S.skin === 'red' ? 'm_cart' : 't_' + S.skin, 128)}</div><h2>${josa(townName(g), '으로', '로')} 이사</h2><p>메뉴와 설비는 새로 갖춥니다. 식구와 단골, 꾸미기는 함께 갑니다.</p><dl class="gains"><div><dt>모든 매출</dt><dd>+${STARDOM * 100}%</dd></div>${more ? `<div><dt>새 메뉴</dt><dd>${LINE[lines(g) - 1].n}</dd></div>` : ''}<div><dt>이사 선물</dt><dd><em class="sg">${img('candy', 22)}${REWARD.move}</em></dd></div></dl><button class="btn wide" data-a="go">이사하기</button>`, { x: () => s.close(), go: () => { s.close(); if (!move(S)) return; S.candy += REWARD.move; save(); wipe(() => { H.clear(); home(true); }, () => { snd.fx('win'); const t = townOf(S.g); news('m_cart', townName(S.g), TOWN[t].say, 'gold'); toast(`이사 선물로 별사탕 ${REWARD.move}개를 받았습니다`); setTimeout(greet, 2600); }); } }, { cls: 'person', esc: () => s.close() });
 }
 /* 김이 화면을 덮는 사이에 장면을 바꾼다. 걷히기 시작하면 바로 누를 수 있다 */
 let veil = 0; function wipe(f, then) { if (wiping) return; wiping = true; const n = ++veil, v = $('#veil'); v.hidden = false; v.classList.remove('off'); void v.offsetWidth; v.classList.add('on'); snd.fx('steam'); setTimeout(() => { f(); requestAnimationFrame(() => requestAnimationFrame(() => { v.classList.replace('on', 'off'); wiping = false; setTimeout(() => { if (n === veil) { v.hidden = true; v.classList.remove('off'); } then?.(); }, 520); })); }, 430); }
@@ -154,7 +156,7 @@ const market = at => store(() => home(), at, () => { stage(); }); // 닫으면 �
 function pause() { if (mode !== 'play' || busy() || !play.day()?.run) return; snd.fx('tap'); snd.sizzle(0); setting(() => {}, () => play.halt0()); }
 $('#pause').onclick = pause; $('#gear').onclick = () => { snd.fx('tap'); setting(x => { if (x) { told = true; H.clear(); fresh(); home(true); } }); }; $('#candy').onclick = () => { snd.fx('tap'); market('sg'); }; $('#bake').onclick = bake; $('#stray').onclick = present;
 $('#twice').onclick = e => { const t = Date.now(); if (S.boost - t > TIME.cap - TIME.twice) { snd.fx('tap'); return toast('두 배 시간은 4시간까지 모을 수 있습니다'); } snd.fx('tap'); ad(e.currentTarget, () => { S.boost = Math.max(Date.now(), S.boost) + TIME.twice; save(); snd.fx('win'); panel.tick(); news('m_two', '매출 두 배', `${clock((S.boost - Date.now()) / 1000)} 동안 이어집니다`, 'gold'); }); };
-hud.addEventListener('click', e => { const b = e.target.closest('[data-m],[data-t]'); if (!b || !still()) return; snd.fx('tap'); if (b.dataset.t) return panel.open(b.dataset.t); ({ quest, gift: attend, air: airing, book, store: () => market(), deco: decorate })[b.dataset.m](home1); });
+hud.addEventListener('click', e => { const b = e.target.closest('[data-m],[data-t]'); if (!b || !still()) return; snd.fx('tap'); if (b.dataset.t) return panel.open(b.dataset.t); ({ tale: album, quest, gift: attend, air: airing, book, store: () => market(), deco: decorate })[b.dataset.m](home1); });
 /* 동물을 누르면 폴짝 뛴다 */
 hud.addEventListener('pointerdown', e => { if (e.target !== hud || !still()) return; if (panel.isTall()) return panel.tall(false); const r = app.getBoundingClientRect(); if (shop.crowded()) return punch(e.clientX - r.left, e.clientY - r.top); const id = H.poke(e.clientX - r.left, e.clientY - r.top); if (id) { snd.talk(WHO[id]?.pitch || 1, 2, { vol: .4 }); buzz(8); } });
 /* 노점 꾸미기. 아래 창을 뺀 자리에 노점을 맞춘다 */

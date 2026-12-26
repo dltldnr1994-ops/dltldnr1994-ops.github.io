@@ -4,6 +4,7 @@ import { S, save, dough, daily, waiting, talks, claim, pay as spend } from './sa
 import { best, lines, nextStep, cost, gearCost, afford, lineIncome, share, moveCost, road, staff, wage, due } from './idle.js';
 import { second, buy } from './shop.js';
 import { noAds } from './pay.js';
+import { ready } from './story.js';
 import { snd } from './audio.js';
 import { $, img, toast, clock, josa } from './ui.js';
 
@@ -55,7 +56,7 @@ export function tick(all) {
   rows(); top(); dots();
 }
 export function dots() {
-  const d = { quest: waiting(), gift: daily().can, book: talks().length > 0, deco: claim(), air: !!S.air, crew: Object.keys(STAFF).some(k => (!STAFF[k].open || STAFF[k].open(S)) && wage(S, k) <= S.candy), store: S.tip.store !== 1 && S.earned > 5e6 }; set('dots', JSON.stringify(d), () => { for (const k in d) $(`#home [data-m=${k}],#menu [data-t=${k}]`)?.classList.toggle('dot', d[k]); }); set('air', S.plays > 0, v => $('.side [data-m=air]').hidden = !v);
+  const d = { tale: ready(), quest: waiting(), gift: daily().can, book: talks().length > 0, deco: claim(), air: !!S.air, crew: Object.keys(STAFF).some(k => (!STAFF[k].open || STAFF[k].open(S)) && wage(S, k) <= S.candy), store: S.tip.store !== 1 && S.earned > 5e6 }; set('dots', JSON.stringify(d), () => { for (const k in d) $(`#home [data-m=${k}],#menu [data-t=${k}]`)?.classList.toggle('dot', d[k]); }); set('air', S.plays > 0, v => $('.side [data-m=air]').hidden = !v);
 }
 
 /* ---------- 누르기 ---------- */

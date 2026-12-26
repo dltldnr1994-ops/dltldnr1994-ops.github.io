@@ -19,7 +19,7 @@ export const KNACK = {
   deal: { n: '재료 흥정', pic: 'dough', t: '메뉴 키우는 값 20% 깎기' }, hand: { n: '장인의 손', pic: 'm_bake', t: '직접 굽기 매출 1.6배' }, crowd: { n: '입소문', pic: 'u_fever', t: '북적이는 시간에 매출 두 배 더' }, night: { n: '밤샘 장사', pic: 'w_owl', t: '꺼 둔 동안 버는 돈 1.5배' } };
 
 /* 다음 동네로 이사하는 값 */
-export const MOVE = [4e11, 1.5e14, 6e15, 1.5e17, 2.5e18];
+export const MOVE = [4e11, 4e15, 1.2e18, 3e19, 8e19];
 /* 별사탕으로 키우는 도우미. 이사해도 함께 간다. v: 단계별 효과, open: 보이는 때 */
 export const STAFF = {
   boss: { n: '사장님 솜씨', pic: 'boss', t: '모든 매출', v: l => `+${l * 20}%`, c: 20, r: 1.25, max: 60 }, mgr: { n: '판다 점장', pic: 'panda', t: '추천대로 알아서 키워 줍니다', c: 150, r: 1, max: 1 }, owl: { n: '부엉이 경비', pic: 'owl', t: '꺼 두어도 버는 시간', v: l => `${4 + l}시간`, c: 30, r: 1.7, max: 8 },

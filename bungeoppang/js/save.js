@@ -10,13 +10,13 @@ const blank = () => ({ v: 3,
   buy: {}, tok: [], pass: 0, passd: '', add: '', adn: {}, // 산 것(1 진짜, 2 시험), 처리한 영수증, 패스가 끝나는 때, 오늘 본 광고 수
   dough: 3, dt: 0, plays: 0, stars: 0, crown: 0, best: 0, skill: 0, sold: 0, paw: 0, star3: '', // 직접 굽기
   fan: 0, fanm: 0, aired: 0, air: 0, bite: [0, 0, 0, 0], love: {}, told: {}, met: [], // 방송과 단골
-  streak: 0, got: '', qdate: '', quest: [], qall: false, ach: {}, off: { m: false, f: false, v: false }, tut: 0, tip: {}, last: Date.now() });
+  streak: 0, got: '', qdate: '', quest: [], qall: false, ach: {}, off: { m: false, f: false, v: false }, tut: 0, tale: 0, tip: {}, last: Date.now() }); // tale: 본 이야기 수
 export const S = blank();
 const num = (v, d = 0) => Number.isFinite(v) ? Math.max(0, v) : d, int = (v, d = 0) => Math.floor(num(v, d)), str = v => typeof v === 'string' ? v.slice(0, 300) : '';
 /* 무엇이 들어와도 쓸 수 있는 기록으로 바꾼다 */
 export function put(o) {
   const b = blank(); if (o && typeof o === 'object') {
-    for (const k of ['coin', 'earned', 'best', 'skill', 'last', 'boost', 'pass', 'dt']) b[k] = num(o[k], b[k]); for (const k of ['g', 'guests', 'candy', 'plays', 'stars', 'crown', 'sold', 'paw', 'fan', 'aired', 'streak', 'tut']) b[k] = int(o[k], b[k]); for (const k of ['passd', 'add', 'star3', 'got', 'qdate']) b[k] = str(o[k]);
+    for (const k of ['coin', 'earned', 'best', 'skill', 'last', 'boost', 'pass', 'dt']) b[k] = num(o[k], b[k]); for (const k of ['g', 'guests', 'candy', 'plays', 'stars', 'crown', 'sold', 'paw', 'fan', 'aired', 'streak', 'tut', 'tale']) b[k] = int(o[k], b[k]); for (const k of ['passd', 'add', 'star3', 'got', 'qdate']) b[k] = str(o[k]);
     const n = lines(b.g); b.lv = b.lv.map((v, i) => i < n ? Math.min(2000, int(o.lv?.[i], v)) : 0); b.lv[0] = Math.max(1, b.lv[0]); for (let i = 1; i < n; i++) if (!b.lv[i - 1]) b.lv[i] = 0; b.gear = Math.min(GEAR.length, int(o.gear)); if (Array.isArray(o.pick)) b.pick = o.pick.filter(k => typeof k === 'string' && (Object.hasOwn(KNACK, k) || /^l:[0-8]$/.test(k))).slice(0, b.gear); b.top = Math.max(int(o.top, 1), ...b.lv); b.dough = Math.min(5, int(o.dough, 3)); b.air = o.air ? 1 : 0; b.auto = o.auto !== false;
     for (const k in STAFF) if (int(o.staff?.[k])) b.staff[k] = Math.min(STAFF[k].max, int(o.staff[k])); for (const k of ['noads', 'twice', 'first', 'moon']) if ([1, 2].includes(o.buy?.[k])) b.buy[k] = o.buy[k]; if (Array.isArray(o.tok)) b.tok = o.tok.filter(t => typeof t === 'string').slice(-60); for (const k of ['candy', 'dough']) if (int(o.adn?.[k])) b.adn[k] = int(o.adn[k]); for (const k in o.tip || {}) if (o.tip[k] === 1) b.tip[k] = 1;
     b.decos = Object.keys(DECO).filter(k => o.decos?.includes?.(k)); b.on = b.decos.filter(k => o.on?.includes?.(k)).reduce((l, k) => l.some(x => DECO[x].s === DECO[k].s) ? l : [...l, k], []); b.skins = Object.keys(THEME).filter(k => k === 'red' || o.skins?.includes?.(k)); if (b.skins.includes(o.skin)) b.skin = o.skin;
